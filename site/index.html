@@ -27,7 +27,7 @@
       <div id="data-status" class="data-status" role="status" hidden><span id="data-status-message"></span><button id="retry-data" class="text-button" hidden>Try again</button></div>
       <div class="result-heading"><span id="scenario-label">United States · Uniform displacement</span><span class="result-type" id="result-type">Saved result</span></div>
       <section class="distribution-section" id="results" aria-labelledby="distribution-title">
-        <div class="panel-heading"><div><h2 id="distribution-title">Gains across the distribution</h2><p>Households ranked by their holdings and income before automation</p></div><div class="distribution-options"><label class="sr-only" for="distribution-outcome">Distribution outcome</label><select id="distribution-outcome"><option value="welfare">Mean lifetime welfare</option><option value="support">Households gaining</option></select><label class="check-label" id="distribution-range-wrap"><input type="checkbox" id="distribution-full-range"> Show full welfare range</label></div></div>
+        <div class="panel-heading"><div><h2 id="distribution-title">Gains across the distribution</h2><p>Households ranked by their holdings and income before automation</p></div><div class="distribution-options"><label class="sr-only" for="distribution-outcome">Distribution outcome</label><select id="distribution-outcome"><option value="welfare">Mean lifetime welfare</option><option value="support" selected>Households gaining</option></select><label class="check-label" id="distribution-range-wrap"><input type="checkbox" id="distribution-full-range"> Show full welfare range</label></div></div>
         <div class="two-panels"><article class="panel"><div class="panel-heading"><div><h2>By capital percentile</h2><p>Initial productive capital, including nonowners</p></div></div><div id="capital-distribution-chart" class="chart distribution-chart" role="img" tabindex="0" aria-label="Gains by initial productive capital percentile. Use left and right arrow keys to inspect." aria-describedby="capital-distribution-readout"></div><p class="distribution-readout" id="capital-distribution-readout" aria-live="polite"></p><p class="chart-note" id="capital-distribution-summary"></p></article><article class="panel"><div class="panel-heading"><div><h2>By income percentile</h2><p>Initial net noncapital income</p></div></div><div id="income-distribution-chart" class="chart distribution-chart" role="img" tabindex="0" aria-label="Gains by initial net noncapital income percentile. Use left and right arrow keys to inspect." aria-describedby="income-distribution-readout"></div><p class="distribution-readout" id="income-distribution-readout" aria-live="polite"></p><p class="chart-note" id="income-distribution-summary"></p></article></div>
         <p class="chart-note distribution-note" id="distribution-note"></p>
       </section>
@@ -62,6 +62,6 @@
   <script src="data/runtime.js?v=20261201-joint"></script>
   <script src="data/distribution-ranks.js?v=20261201-joint"></script>
   <script src="data/distribution.js?v=20261201-joint"></script>
-  <script src="app.js?v=20261201-distribution-first"></script>
+  <script src="app.js?v=20261201-support-default"></script>
 </body>
 </html>

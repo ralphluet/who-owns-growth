@@ -44,8 +44,6 @@
     $('cash-share').value=state.cashShare*100;$('cash-share-value').value=Math.round(state.cashShare*100)+'%';$('comparator').value=state.comparator;
     $('revenue-note').textContent=state.revenueUse==='public'?'Revenue finances government purchases. Household welfare here does not value public goods.':state.revenueUse==='cash'?'Every household receives an equal cash transfer each quarter.':state.revenueUse==='equity'?'Every household receives equal-value illiquid capital grants, bought at the prevailing price and subject to the trading friction.':`${Math.round(state.cashShare*100)}% of revenue pays equal cash transfers; the rest purchases equal-value illiquid capital grants.`;
     $('fixed-assumptions').textContent='Fixed experiment: a ten-percentage-point automation shock and the November 30 country calibrations. Tax rates decay by a factor of 0.999 each quarter.';
-    $('hero-title').innerHTML='Growth for the economy.<br>Gains for whom?';
-    $('intro-description').textContent='Workers can buy capital after automation arrives. Investment can also restore wages. Explore how technology, task replacement, and tax-and-transfer policy change their lifetime gains.';
     document.querySelector('.legend-base').textContent='Untaxed, same technology';
     const [lo,hi]=bounds();
     document.querySelectorAll('[data-country]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.country===state.country)));

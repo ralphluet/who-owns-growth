@@ -1,0 +1,103 @@
+{
+  "decision": "approve_joint_model_publication",
+  "validationSha256": "43d588f99fd8428e83fae58ac40cacba3c7180f45f81c7a03c5aedd9098b0e00",
+  "macroManifestSha256": {
+    "us": "69f66c8279ca0578c4938e8e95bfcaa388d4daf96126e89da1eeed9314da8a92",
+    "ea": "856574cf287495195a7cc43d60b9250157563f9349810becf69a69d00166698e"
+  },
+  "allowedNonGatingDifferences": [
+    "published_baseline_alignment"
+  ],
+  "diagnosis": "The common group-wage operator is approved for the explicitly labeled coauthor explorer after independent numerical review. The economic calibration and stationary distributions are unchanged. Added wage inputs change the adaptive value-function basis; two independently derived interpolation-knot jump patterns explain the US shared copula-matrix difference to a maximum residual of 4.88e-9. This identifies the numerical geometry, not the original arithmetic branch trace or a unique smooth derivative. The prior-explorer reproduction comparison remains failed, including US default support moving from 38.726877% to 39.172796% and ten-year output from 10.74862 to 10.77574 log percent. All scientific joint-path, funding and household-interpolation gates pass separately. This review does not certify mesh convergence or replace accepted paper results. The interface and README disclose the benchmark migration.",
+  "conditions": [
+    "Browser endpoint, joint-case, percentile and responsive-layout checks must pass before deployment.",
+    "Publish only to the existing coauthor preview; no homepage link or announcements.",
+    "Retain the original failed alignment checks and inherited grid/linearization qualifications."
+  ],
+  "evidence": [
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/NUMERICAL_COMPATIBILITY_REVIEW.md",
+      "sha256": "2075a2519db7b45e9ef535d8ada79989129a13dc5962d3800055bb95959db0c0"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/numerical_review_inputs.json",
+      "sha256": "a9bd399cfa0c02f927ebacc3c99455647a4fe76ac11b0aabde7d55f254cf5c8d"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/saved_basis_metadata.json",
+      "sha256": "611a7a77725f4c2b7f1ab437e302407b9ef914bb202a0abdffa159cedbd4e480"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/saved_operator_comparison.json",
+      "sha256": "171d044894574dc57afe4e46d1944149853265d7d179774e453c881f73979683"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_copula_interpolation_review.json",
+      "sha256": "826044c259e513c2929b6d94416b4930737030fe485f67984f9b6cb9b03aabaf"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_copula_interpolation_review.md",
+      "sha256": "016f83b1c79e115e87cae5f19adc747188f8b24e8f6c7e133dd0f9f572a66ac8"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_copula_knot_jump_projection.json",
+      "sha256": "7195da8e05698793d639a77030eb65bce597b62e679004d0f6433eee4930d4e1"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_shared_B_path_effect.json",
+      "sha256": "f290d7f436621984eea093b34f69e8dcf0e5b3bfda17f94c94590a7d567f3b2c"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_shared_B_singular_values.json",
+      "sha256": "33feaca3a87522588658c5ed53aaa262811449c307f92fe5177cfc553a1d9832"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/uniform_macro_alignment.json",
+      "sha256": "796bda07539a794eaba7b0de531627710c14950173582941c43133875269b5d4"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_baseline_copula_derivatives.json",
+      "sha256": "6d9328a8345e9d311170e9ce1ff93d7504498347bc35413ffc74786c500e3f7d"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_labor_uniform_copula_derivatives.json",
+      "sha256": "d32cf780cb94b8a68271296c3eccec23a7e7bd96d4e51c0e00161c322037b204"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/compare_saved_operators.py",
+      "sha256": "c6f2a8484a247c9306e82c52bd6aa27de6da556cc1368e8dbf15bc9ed507cae0"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/compare_active_US_B.py",
+      "sha256": "4a64579be833efc2c58cc0802cdcbb73a28f823c6dc221ea9cd2fcb1dc2935df"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/fit_copula_knot_jumps.py",
+      "sha256": "18b38dce7db8cd41bcf0ba629d5f8e338b3ace1f51cd454f3cd1a81679173904"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/us_shared_B_delta.npz",
+      "sha256": "484680a65bac6340361374c2ceba1bb090e42f5989c42d02044ecb488f736871"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/scripts/audit_copula_knots.jl",
+      "sha256": "a8b21881b7b54eebcdf4c949399154f5f53aaa1e3877334f0993295c3955edb2"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/run/us/households/uniform_130/evaluation.json",
+      "sha256": "508413ae0daaeee0bdb4ee20271c6642d5a7cd442d349e5be4693c76e6b55c62"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/reference-site-manifest.json",
+      "sha256": "d419f44f178d759323d1d7e8f21ad2ff2fccad84cfbad3c77ea84a7277378523"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/independent_projection_review.json",
+      "sha256": "2ae206f96b2a1cbca0ed777cf345ff902c66134d8111e05b8bf33271b966f6d4"
+    },
+    {
+      "path": "archive/workstreams/joint_policy_explorer_20261201/qa/numerical_review_decision.json",
+      "sha256": "ec58a4d94903e7b0bcf7104a10b9546babdd03bea8dbb68d24317a0cb0408164"
+    }
+  ]
+}

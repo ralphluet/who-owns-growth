@@ -1,0 +1,10 @@
+{
+  "validationPassed": true,
+  "publicationReady": true,
+  "stagingOnly": false,
+  "reviewRequired": false,
+  "validatedAtUTC": "2026-12-01T20:44:59.343755+00:00",
+  "validationSha256": "43d588f99fd8428e83fae58ac40cacba3c7180f45f81c7a03c5aedd9098b0e00",
+  "publicationReviewSha256": "da0cdfe341ef205acaff00ad6edd206429b4f953f399561491b36117f2d0023b",
+  "publishedBaselineDifferenceReviewed": true
+}

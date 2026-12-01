@@ -5,7 +5,7 @@
   const scriptURL = document.currentScript && document.currentScript.src;
   const baseURL = root.EXPLORER_DATA_BASE_URL || new URL('.', scriptURL || document.baseURI).href;
   const promises = new Map(), loaded = new Set(), pending = new Set(), failed = new Map();
-  const modes = new Set(['technology', 'policy']);
+  const modes = new Set(['joint', 'technology', 'policy']);
   const get = (object, keys) => keys.reduce((value, key) => value[key], object);
   const set = (object, keys, value) => { get(object, keys.slice(0, -1))[keys[keys.length - 1]] = value; };
 
@@ -26,9 +26,10 @@
   function assetIds(country, mode) {
     if (!data || !Object.hasOwn(data.countries, country)) throw new Error('Unknown model economy.');
     if (!modes.has(mode)) throw new Error('Unknown model experiment.');
-    return [country + '-common', country + '-' + mode];
+    if (!data.countries[country].joint) throw new Error('Validated joint model data have not been exported.');
+    return data.countries[country].joint.assets;
   }
-  function isReady(country, mode) {
+  function isReady(country, mode = 'joint') {
     return assetIds(country, mode).every(id => loaded.has(id));
   }
   function loadAsset(id) {
@@ -75,19 +76,19 @@
     promises.set(id, promise);
     return promise;
   }
-  async function ensure(country, mode) {
+  async function ensure(country, mode = 'joint') {
     await Promise.all(assetIds(country, mode).map(loadAsset));
     return data;
   }
   function initialSelection() {
-    const result = {country: 'us', mode: 'technology'};
+    const result = {country: 'us', mode: 'joint'};
     try {
       const hash = root.location && root.location.hash;
       if (typeof hash !== 'string' || !hash.startsWith('#experiment=')) return result;
       const value = JSON.parse(decodeURIComponent(hash.slice(12)));
       if (value && typeof value === 'object') {
         if (value.country === 'us' || value.country === 'ea') result.country = value.country;
-        if (modes.has(value.mode)) result.mode = value.mode;
+        // Legacy technology/policy links use the same complete joint country payload.
       }
     } catch (_) { /* Malformed saved links use the normal initial experiment. */ }
     return result;

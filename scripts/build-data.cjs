@@ -10,6 +10,10 @@ const assert = require('node:assert/strict');
 const release = path.resolve(__dirname, '..');
 const sourceFile = path.resolve(process.argv[2] || path.join(release, '../dist/data/explorer-data.js'));
 const output = path.join(release, 'site/data');
+const currentMetadata = path.join(output, 'metadata.json');
+if (fs.existsSync(currentMetadata) && JSON.parse(fs.readFileSync(currentMetadata, 'utf8')).jointSchemaVersion) {
+  throw new Error('The legacy portable packager cannot overwrite joint-model data. Use the validated joint research-workstream exporter.');
+}
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const sandbox = {window: {}};
 vm.runInNewContext(fs.readFileSync(sourceFile, 'utf8'), sandbox, {timeout: 10000});

@@ -13,3 +13,10 @@
 @media(max-width:760px){.distribution-options{align-items:flex-start}.distribution-section>.panel-heading{gap:16px}.distribution-section .two-panels{row-gap:16px}}
 
 .result-heading #scenario-label{line-height:1.55}.policy-summary #output-cost-label{display:inline}
+
+.method{scroll-margin-top:16px}
+@media(min-width:761px){
+  .topbar{position:sticky;top:0;z-index:20;background:#fff}
+  .controls{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+  .method{scroll-margin-top:96px}
+}

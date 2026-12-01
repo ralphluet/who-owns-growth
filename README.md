@@ -43,6 +43,14 @@ Two percentile charts show mean lifetime welfare or the share gaining, ranked by
 
 The charts use the Figure 4 definitions and presentation. The default welfare axis is −2% to +6%; triangles mark clipped values. Full-range mode, hover/keyboard readouts, top-decile summaries and JSON downloads retain the complete values. The area under either support curve reproduces aggregate support; the population-weighted welfare curve reproduces mean individual welfare.
 
+## Earnings-group outcomes
+
+The group selector shows wages at year ten, cumulative asset returns over the first ten years, median lifetime welfare, and mean lifetime welfare. Worker groups use the same fixed fractional earnings-tercile memberships as the support chart and exclude entrepreneurs. Welfare is population-weighted individual consumption-equivalent welfare relative to the selected ballot alternative. Medians are calculated from the combined individual welfare values, using the first value reaching half the group’s population mass; saved medians are never interpolated.
+
+Positive mean welfare need not imply that most households in a group gain. At the US baseline, low earners’ mean welfare is +1.02%, their median is −1.23%, and 22.44% gain. Large gains among capital owners raise the mean.
+
+Cumulative asset returns sum extra asset payouts and terminal capital revaluation over the first forty quarters (including the announcement quarter), divided by initial group net wealth. This uses fixed initial capital holdings, liquid savings and debt, and each selected policy’s equilibrium prices. It excludes later saving, reinvestment, portfolio changes and direct cash or capital grants. It is an asset-price exposure calculation; lifetime welfare also includes household choices and transfers. Like wages, this measure stays relative to no automation regardless of the welfare ballot comparator. The data are derived from the validated saved transition paths; no new model solve is required.
+
 ## Data and deployment
 
 Compressed binary assets preserve all exported Float64 values exactly. Assets are loaded once per economy, verified against compressed and decoded SHA-256 hashes, and cached. Subsequent control changes perform no network requests. Metadata, validation and packaging records retain logical source identifiers and source hashes. Logical archive identifiers are provenance labels, not public download URLs. The data are numerical model states, not household survey microdata.

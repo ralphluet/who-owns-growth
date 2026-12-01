@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const initial = () => ({mode:'joint',country:'us',replacementWeights:[0,0,0],replacementHeterogeneous:false,omega:1.3,heterogeneous:false,omegaGroups:[1.3,1.3,1.3],taxRate:0,revenueUse:'cash',cashShare:.5,comparator:'no_automation',outcome:'Y',groupOutcome:'wages',distributionOutcome:'support',distributionFullRange:false});
   let state = initial(), data, current, benchmark, scheduled = false, renderGeneration = 0;
+  let householdCE, groupMedians;
   let methodRequested = location.hash === '#method';
   function showMethod(){
     const panel=$('method');
@@ -83,18 +84,41 @@
     keys.forEach((key,i)=>{const v=current.groups[key].support,yy=T+i*step+(i>=3?7:0);s+=`<text x="${L-12}" y="${yy+7}" text-anchor="end">${labels[i]}</text><rect x="${L}" y="${yy-7}" width="${span}" height="20" rx="3" fill="#f0f4f7"/><rect x="${L}" y="${yy-7}" width="${span*v/100}" height="20" rx="3" fill="${i<3?'#007b80':'#2760aa'}"/><text x="${w-2}" y="${yy+7}" text-anchor="end">${v.toFixed(1)}%</text>`;});
     $('support-chart').innerHTML=s+'</svg>';
   }
+  function earningsMedians(){
+    if(!groupMedians){
+      groupMedians=ExplorerSummaries.earningsMedians(state.country,householdCE);
+      for(const key of ['low','middle','high'])current.groups[key].medianCE=groupMedians[key];
+    }
+    return groupMedians;
+  }
   function groupChart(){
-    const wage=state.groupOutcome==='wages';
-    const vals=wage?['wageLow','wageMiddle','wageHigh'].map(k=>current.macro[k][40]):['low','middle','high'].map(k=>current.groups[k].meanCE);
+    const keys=['low','middle','high'],outcome=state.groupOutcome;
+    let vals,title,note;
+    if(outcome==='wages'){
+      vals=['wageLow','wageMiddle','wageHigh'].map(k=>current.macro[k][40]);
+      title='Wage rates by earnings state at year ten';
+      note='Wage rates by earnings state at year ten, weighted by fixed worker memberships. Log % relative to no automation. These are not earnings paths of initial cohorts.';
+    }else if(outcome==='returns'){
+      vals=keys.map(k=>current.cumulativeAssetReturns.groups[k]);
+      title='Cumulative asset returns over ten years';
+      note='Extra asset payouts and capital revaluation over ten years (40 quarters, including announcement), as % of each group’s initial net wealth, relative to no automation. Initial portfolios are held fixed; subsequent saving, reinvestment and cash or capital grants are excluded.';
+    }else{
+      const median=outcome==='median',medians=median?earningsMedians():null;
+      vals=keys.map(k=>median?medians[k]:current.groups[k].meanCE);
+      title=`${median?'Median':'Mean'} lifetime welfare by initial earnings group`;
+      note=`Population-weighted ${median?'median':'mean'} welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. ${median?'Half the group has welfare at or below its median.':'Large gains among capital owners can raise the mean even when most households in a group lose.'}`;
+    }
     const w=Math.max(300,$('group-chart').clientWidth),labels=w<370?['Low','Middle','High']:['Low earners','Middle earners','High earners'],h=266,L=43,R=9,T=28,B=48;
     let min=Math.min(0,...vals),max=Math.max(0,...vals);const pad=(max-min||1)*.2;min-=pad;max+=pad;
     const y=v=>T+(max-v)/(max-min)*(h-T-B);const zero=y(0);
-    let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${wage?'Wage rates by earnings state at year ten':'Mean lifetime welfare by initial earnings group'}"><title>${wage?'Household wages, log percent':'Lifetime welfare, percent permanent consumption'}</title>`;
+    let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>`;
     for(let i=0;i<4;i++){const v=min+(max-min)*i/3;s+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf1"/><text x="${L-10}" y="${y(v)+5}" text-anchor="end">${v.toFixed(1)}</text>`;}
     s+=`<line x1="${L}" x2="${w-R}" y1="${zero}" y2="${zero}" stroke="#9fb3c1"/>`;
     vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
     $('group-chart').innerHTML=s+'</svg>';
-    $('group-note').textContent=wage?'Wage rates by earnings state at year ten, weighted by fixed worker memberships. Log % relative to no automation. These are not earnings paths of initial cohorts.':`Population-weighted mean welfare in % of permanent consumption, within each initial worker earnings group.${isPackageComparison()?' Relative to '+comparatorNames[state.comparator]+'.':''}`;
+    $('group-chart').setAttribute('aria-label',title);
+    $('group-subtitle').textContent=outcome==='returns'?'Extra return (% of initial group net wealth)':outcome==='wages'?'Wage change at year ten (log %)':'Lifetime welfare (% of permanent consumption)';
+    $('group-note').textContent=note;
   }
   const chartGeometry={}, inspectedPercentile={capital:50,income:50};
   function inspectDistribution(kind,percentile){
@@ -160,8 +184,11 @@
     const start=performance.now();
     const policy=isPackageComparison();
     const distribution=ExplorerDistribution.createAccumulator(state.country);
-    current=ExplorerModel.evaluateJoint(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare,distribution.add);
+    if(!householdCE||householdCE.length!==data.countries[state.country].n)householdCE=new Float64Array(data.countries[state.country].n);
+    groupMedians=null;
+    current=ExplorerModel.evaluateJoint(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare,(i,ce,w)=>{householdCE[i]=ce;distribution.add(i,ce,w);});
     current.distribution=distribution.finish();
+    current.cumulativeAssetReturns={horizonYears:10,horizonQuarters:40,terminalPriceQuarter:39,includesAnnouncement:true,definitions:ExplorerReturns.definitions,unit:'percent of initial group net wealth',basis:'no_automation',method:'Fixed initial portfolios; extra payouts plus terminal capital revaluation; no reinvestment or direct transfers',groups:ExplorerReturns.earningsReturns(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
     benchmark={macro:current.untaxedMacro};
     const taxLabel=state.taxRate===0?'Untaxed':`${state.taxRate.toFixed(1)}% tax · ${policyNames[state.revenueUse]}`;
     $('scenario-label').textContent=`${data.countries[state.country].label} · ${replacementLabel()} · Ω ${effectiveOmega().toFixed(2)} · ${taxLabel}`;
@@ -222,6 +249,7 @@
     }catch(_){state=initial();}
   }
   function download(){
+    earningsMedians();
     const result={experiment:state,effectiveOmega:effectiveOmega(),calibration:data.calibration,interpretation:'Combined saved first-order technology, replacement, and own-equilibrium policy responses; welfare and votes relative to the selected comparator; macro paths relative to no automation',units:{macro:data.macroUnit,welfare:data.ceUnit,support:'percent of stationary population'},...current};
     const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`who-owns-growth-${state.country}-joint-${state.revenueUse}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
@@ -238,7 +266,7 @@
     $('heterogeneous').addEventListener('change',()=>{const previous=effectiveOmega();state.heterogeneous=$('heterogeneous').checked;if(state.heterogeneous)state.omegaGroups=[state.omega,state.omega,state.omega];else state.omega=previous;enforceBounds(true);queue();});
     ['low','middle','high'].forEach((key,i)=>$('omega-'+key).addEventListener('input',()=>{state.omegaGroups[i]=+$('omega-'+key).value;queue();}));
     $('outcome').addEventListener('change',()=>{state.outcome=$('outcome').value;lineChart();});
-    $('group-outcome').addEventListener('change',()=>{state.groupOutcome=$('group-outcome').value;groupChart();});
+    $('group-outcome').addEventListener('change',()=>{state.groupOutcome=$('group-outcome').value;groupChart();if(window.EXPLORER_LAST)window.EXPLORER_LAST.state.groupOutcome=state.groupOutcome;});
     $('distribution-outcome').addEventListener('change',()=>{state.distributionOutcome=$('distribution-outcome').value;controls();distributionCharts();});
     $('distribution-full-range').addEventListener('change',()=>{state.distributionFullRange=$('distribution-full-range').checked;distributionCharts();});
     ['capital','income'].forEach(kind=>{const el=$(kind+'-distribution-chart');el.addEventListener('pointermove',event=>{const rect=el.getBoundingClientRect(),width=chartGeometry[kind].width;inspectDistribution(kind,clamp(((event.clientX-rect.left)*width/rect.width-48)/(width-65)*100,0,100));});el.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();inspectDistribution(kind,event.key==='Home'?0:event.key==='End'?100:clamp(inspectedPercentile[kind]+(event.key==='ArrowRight'?1:-1),0,100));}});});

@@ -1,0 +1,792 @@
+{
+  "checks": [
+    {
+      "country": "us",
+      "profile": "uniform",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 10.748617547861869,
+        "support": 38.72687748927923,
+        "median_ce": -0.4740709043408863,
+        "support_low": 22.31247218431457,
+        "wage_low": -1.4606349550845918,
+        "support_middle": 31.475058427976986,
+        "wage_middle": -1.4606349550845918,
+        "support_high": 61.693608299708465,
+        "wage_high": -1.460634955084592
+      },
+      "maxAbsoluteGap": 9.237055564881302e-14
+    },
+    {
+      "country": "us",
+      "profile": "low",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 11.066688723226651,
+        "support": 25.088434959303168,
+        "median_ce": -1.7796566843699204,
+        "support_low": 12.246510215756352,
+        "wage_low": -6.948464748610519,
+        "support_middle": 17.780487185261286,
+        "wage_middle": -0.22890560732901497,
+        "support_high": 44.383117552576685,
+        "wage_high": 0.1550692006935134
+      },
+      "maxAbsoluteGap": 1.0835776720341528e-13
+    },
+    {
+      "country": "us",
+      "profile": "middle",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 10.788022186320285,
+        "support": 42.92818954819043,
+        "median_ce": -0.19856058265283558,
+        "support_low": 32.55618942070517,
+        "wage_low": 0.2933031151121181,
+        "support_middle": 27.17066008036229,
+        "wage_middle": -5.495378801422132,
+        "support_high": 68.4061877379683,
+        "wage_high": 0.29330311500598716
+      },
+      "maxAbsoluteGap": 8.526512829121202e-14
+    },
+    {
+      "country": "us",
+      "profile": "high",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 10.53383073874613,
+        "support": 94.07771372467597,
+        "median_ce": 0.8001394723555493,
+        "support_low": 100,
+        "wage_low": 1.425564369548062,
+        "support_middle": 99.98664669781381,
+        "wage_middle": 1.1204171488048755,
+        "support_high": 82.178885695821,
+        "wage_high": -4.21965921333381
+      },
+      "maxAbsoluteGap": 6.195044477408373e-14
+    },
+    {
+      "country": "us",
+      "omega": 1.3,
+      "table": "reference/omega.csv",
+      "maxAbsoluteGap": 6.927791673660977e-14
+    },
+    {
+      "country": "us",
+      "omega": 2,
+      "table": "reference/omega.csv",
+      "maxAbsoluteGap": 5.684341886080802e-14
+    },
+    {
+      "country": "ea",
+      "profile": "uniform",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 9.891143035764253,
+        "support": 32.023960346321054,
+        "median_ce": -1.1718464370348647,
+        "support_low": 30.017445942425006,
+        "wage_low": -2.1046402886806193,
+        "support_middle": 30.370833265465734,
+        "wage_middle": -2.1046402886806197,
+        "support_high": 34.42661581187584,
+        "wage_high": -2.1046402886806197
+      },
+      "maxAbsoluteGap": 5.3290705182007514e-14
+    },
+    {
+      "country": "ea",
+      "profile": "low",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 10.038727478528903,
+        "support": 25.48052395333076,
+        "median_ce": -2.266576843011502,
+        "support_low": 21.53850410013926,
+        "wage_low": -7.808828164896222,
+        "support_middle": 24.114510728864442,
+        "wage_middle": -0.9697504057176218,
+        "support_high": 29.410572376013693,
+        "wage_high": -0.57894596233329
+      },
+      "maxAbsoluteGap": 8.881784197001252e-14
+    },
+    {
+      "country": "ea",
+      "profile": "middle",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 9.922527884426092,
+        "support": 34.00241819028727,
+        "median_ce": -0.6122894331309651,
+        "support_low": 34.323795384971476,
+        "wage_low": -0.3218547275338595,
+        "support_middle": 28.636008695287064,
+        "wage_middle": -6.218701994645519,
+        "support_high": 37.82704933075075,
+        "wage_high": -0.32185472752271793
+      },
+      "maxAbsoluteGap": 1.2878587085651816e-13
+    },
+    {
+      "country": "ea",
+      "profile": "high",
+      "omega": 1.3,
+      "table": "reference/labor.csv",
+      "actual": {
+        "output": 9.7606819882559,
+        "support": 72.20707667660301,
+        "median_ce": 0.3475925235047239,
+        "support_low": 99.99999999999997,
+        "wage_low": 0.899168261480127,
+        "support_middle": 76.84582451658903,
+        "wage_middle": 0.5876136195484589,
+        "support_high": 39.2614697761034,
+        "wage_high": -4.864592614377599
+      },
+      "maxAbsoluteGap": 5.861977570020827e-14
+    },
+    {
+      "country": "ea",
+      "omega": 1.3,
+      "table": "reference/omega.csv",
+      "maxAbsoluteGap": 5.3290705182007514e-14
+    },
+    {
+      "country": "ea",
+      "omega": 2,
+      "table": "reference/omega.csv",
+      "maxAbsoluteGap": 7.815970093361102e-14
+    }
+  ],
+  "policyChecks": [
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "base",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 38.72687748927923,
+        "median_lifetime_CE_percent": -0.4740709043408863,
+        "mean_lifetime_CE_percent": 1.5096019999165082,
+        "year10_output_percent": 10.748617547861869,
+        "share_untaxed_output_gain_forgone_percent": 0,
+        "opposition_percent": 61.2731225107208,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 6.927791673660977e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "public",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 21.104799748454145,
+        "median_lifetime_CE_percent": -1.5696211615697269,
+        "mean_lifetime_CE_percent": 0.23255354168997303,
+        "year10_output_percent": 9.284954029644101,
+        "share_untaxed_output_gain_forgone_percent": 13.61722576601418,
+        "opposition_percent": 78.89520025154589,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.993605777301127e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "public",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 0,
+        "median_lifetime_CE_percent": -1.0934694032159593,
+        "mean_lifetime_CE_percent": -1.2770484582265353,
+        "year10_output_percent": 9.284954029644101,
+        "share_untaxed_output_gain_forgone_percent": 13.61722576601418,
+        "opposition_percent": 100.00000000000004,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.993605777301127e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 99.95159210349959,
+        "median_lifetime_CE_percent": 0.9205048788578203,
+        "mean_lifetime_CE_percent": 2.6172505515726003,
+        "year10_output_percent": 9.22786750117268,
+        "share_untaxed_output_gain_forgone_percent": 14.148331540475164,
+        "opposition_percent": 0.04840789650045206,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.9184653865522705e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 90.86291942709664,
+        "median_lifetime_CE_percent": 1.2811025953902178,
+        "mean_lifetime_CE_percent": 1.1076485516560923,
+        "year10_output_percent": 9.22786750117268,
+        "share_untaxed_output_gain_forgone_percent": 14.148331540475164,
+        "opposition_percent": 9.137080572903384,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.9184653865522705e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "equity",
+      "actual": {
+        "support_percent": 100.00000000000004,
+        "median_lifetime_CE_percent": 0.6483546496191765,
+        "mean_lifetime_CE_percent": 0.7584567563599988,
+        "year10_output_percent": 9.22786750117268,
+        "share_untaxed_output_gain_forgone_percent": 14.148331540475164,
+        "opposition_percent": 0,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.9184653865522705e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "equity",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 63.46421984470789,
+        "median_lifetime_CE_percent": 0.28125520691338235,
+        "mean_lifetime_CE_percent": 1.8587937952126017,
+        "year10_output_percent": 9.516617549124403,
+        "share_untaxed_output_gain_forgone_percent": 11.461939112184128,
+        "opposition_percent": 36.535780155292144,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.460698725481052e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 5,
+      "use": "equity",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 85.2861128501234,
+        "median_lifetime_CE_percent": 0.7458495411995734,
+        "mean_lifetime_CE_percent": 0.3491917952960934,
+        "year10_output_percent": 9.516617549124403,
+        "share_untaxed_output_gain_forgone_percent": 11.461939112184128,
+        "opposition_percent": 14.713887149876644,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.460698725481052e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "base",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 38.72687748927923,
+        "median_lifetime_CE_percent": -0.4740709043408863,
+        "mean_lifetime_CE_percent": 1.5096019999165082,
+        "year10_output_percent": 10.748617547861869,
+        "share_untaxed_output_gain_forgone_percent": 0,
+        "opposition_percent": 61.2731225107208,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 6.927791673660977e-14
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "public",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 12.978054687633342,
+        "median_lifetime_CE_percent": -2.66044390733512,
+        "mean_lifetime_CE_percent": -1.0444949165365616,
+        "year10_output_percent": 7.821290511426334,
+        "share_untaxed_output_gain_forgone_percent": 27.23445153202836,
+        "opposition_percent": 87.0219453123667,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.7053025658242404e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "public",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 0,
+        "median_lifetime_CE_percent": -2.186938806431919,
+        "mean_lifetime_CE_percent": -2.5540969164530707,
+        "year10_output_percent": 7.821290511426334,
+        "share_untaxed_output_gain_forgone_percent": 27.23445153202836,
+        "opposition_percent": 100.00000000000004,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.7053025658242404e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 100.00000000000004,
+        "median_lifetime_CE_percent": 2.4558563061778576,
+        "mean_lifetime_CE_percent": 3.7248991032286924,
+        "year10_output_percent": 7.707117454483492,
+        "share_untaxed_output_gain_forgone_percent": 28.29666308095032,
+        "opposition_percent": 0,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 3.943512183468556e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 90.86291942709664,
+        "median_lifetime_CE_percent": 2.5622051907804355,
+        "mean_lifetime_CE_percent": 2.2152971033121847,
+        "year10_output_percent": 7.707117454483492,
+        "share_untaxed_output_gain_forgone_percent": 28.29666308095032,
+        "opposition_percent": 9.137080572903384,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 3.943512183468556e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "equity",
+      "actual": {
+        "support_percent": 100.00000000000004,
+        "median_lifetime_CE_percent": 1.296709299238353,
+        "mean_lifetime_CE_percent": 1.5169135127199975,
+        "year10_output_percent": 7.707117454483492,
+        "share_untaxed_output_gain_forgone_percent": 28.29666308095032,
+        "opposition_percent": 0,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 3.943512183468556e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "equity",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 97.82449430164127,
+        "median_lifetime_CE_percent": 1.039499781922233,
+        "mean_lifetime_CE_percent": 2.207985590508695,
+        "year10_output_percent": 8.284617550386937,
+        "share_untaxed_output_gain_forgone_percent": 22.923878224368256,
+        "opposition_percent": 2.1755056983587835,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.4921397450962104e-13
+    },
+    {
+      "country": "us",
+      "taxRate": 10,
+      "use": "equity",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 85.2861128501234,
+        "median_lifetime_CE_percent": 1.4916990823991467,
+        "mean_lifetime_CE_percent": 0.6983835905921867,
+        "year10_output_percent": 8.284617550386937,
+        "share_untaxed_output_gain_forgone_percent": 22.923878224368256,
+        "opposition_percent": 14.713887149876644,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.4921397450962104e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "base",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 32.023960346321054,
+        "median_lifetime_CE_percent": -1.1718464370348647,
+        "mean_lifetime_CE_percent": 2.2726463715888703,
+        "year10_output_percent": 9.891143035764253,
+        "share_untaxed_output_gain_forgone_percent": 0,
+        "opposition_percent": 67.97603965367894,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 5.3290705182007514e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "public",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 25.72429767054428,
+        "median_lifetime_CE_percent": -2.161567656669765,
+        "mean_lifetime_CE_percent": 0.937115569092062,
+        "year10_output_percent": 8.55430541019295,
+        "share_untaxed_output_gain_forgone_percent": 13.51550190647922,
+        "opposition_percent": 74.2757023294557,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 4.973799150320701e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "public",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 0,
+        "median_lifetime_CE_percent": -0.9968455388693254,
+        "mean_lifetime_CE_percent": -1.3355308024968084,
+        "year10_output_percent": 8.55430541019295,
+        "share_untaxed_output_gain_forgone_percent": 13.51550190647922,
+        "opposition_percent": 99.99999999999997,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 4.973799150320701e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 77.40181476793784,
+        "median_lifetime_CE_percent": 0.4670381475893347,
+        "mean_lifetime_CE_percent": 3.2636485886284734,
+        "year10_output_percent": 8.533585198726936,
+        "share_untaxed_output_gain_forgone_percent": 13.724984383793455,
+        "opposition_percent": 22.598185232062157,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.0658141036401503e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 84.52421013080563,
+        "median_lifetime_CE_percent": 1.3398692321053511,
+        "mean_lifetime_CE_percent": 0.9910022170396027,
+        "year10_output_percent": 8.533585198726936,
+        "share_untaxed_output_gain_forgone_percent": 13.724984383793455,
+        "opposition_percent": 15.475789869194372,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.0658141036401503e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "cash",
+      "comparator": "equity",
+      "actual": {
+        "support_percent": 95.30509365452183,
+        "median_lifetime_CE_percent": 0.9318074112543254,
+        "mean_lifetime_CE_percent": 0.9968517373929343,
+        "year10_output_percent": 8.533585198726936,
+        "share_untaxed_output_gain_forgone_percent": 13.724984383793455,
+        "opposition_percent": 4.694906345478154,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.0658141036401503e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "equity",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 41.890075610028546,
+        "median_lifetime_CE_percent": -0.285714962746819,
+        "mean_lifetime_CE_percent": 2.2667968512355388,
+        "year10_output_percent": 9.176516535913493,
+        "share_untaxed_output_gain_forgone_percent": 7.224913210402725,
+        "opposition_percent": 58.10992438997145,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 6.750155989720952e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 5,
+      "use": "equity",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 76.85398080795841,
+        "median_lifetime_CE_percent": 0.6401086435155751,
+        "mean_lifetime_CE_percent": -0.005849520353331684,
+        "year10_output_percent": 9.176516535913493,
+        "share_untaxed_output_gain_forgone_percent": 7.224913210402725,
+        "opposition_percent": 23.14601919204158,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 6.750155989720952e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "base",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 32.023960346321054,
+        "median_lifetime_CE_percent": -1.1718464370348647,
+        "mean_lifetime_CE_percent": 2.2726463715888703,
+        "year10_output_percent": 9.891143035764253,
+        "share_untaxed_output_gain_forgone_percent": 0,
+        "opposition_percent": 67.97603965367894,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 5.3290705182007514e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "public",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 21.63044539732901,
+        "median_lifetime_CE_percent": -3.159832785317262,
+        "mean_lifetime_CE_percent": -0.3984152334047466,
+        "year10_output_percent": 7.217467784621647,
+        "share_untaxed_output_gain_forgone_percent": 27.03100381295842,
+        "opposition_percent": 78.36955460267097,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.105427357601002e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "public",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 0,
+        "median_lifetime_CE_percent": -1.9936910777386507,
+        "mean_lifetime_CE_percent": -2.671061604993617,
+        "year10_output_percent": 7.217467784621647,
+        "share_untaxed_output_gain_forgone_percent": 27.03100381295842,
+        "opposition_percent": 99.99999999999997,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 7.105427357601002e-14
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 99.99999999999999,
+        "median_lifetime_CE_percent": 2.096330184539084,
+        "mean_lifetime_CE_percent": 4.254650805668077,
+        "year10_output_percent": 7.176027361689617,
+        "share_untaxed_output_gain_forgone_percent": 27.449968767586917,
+        "opposition_percent": 2.8082378276716245e-24,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 2.0961010704922955e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 84.52421013080563,
+        "median_lifetime_CE_percent": 2.6797384642107023,
+        "mean_lifetime_CE_percent": 1.9820044340792053,
+        "year10_output_percent": 7.176027361689617,
+        "share_untaxed_output_gain_forgone_percent": 27.449968767586917,
+        "opposition_percent": 15.475789869194372,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 2.0961010704922955e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "cash",
+      "comparator": "equity",
+      "actual": {
+        "support_percent": 95.30509365452183,
+        "median_lifetime_CE_percent": 1.8636148225086508,
+        "mean_lifetime_CE_percent": 1.9937034747858688,
+        "year10_output_percent": 7.176027361689617,
+        "share_untaxed_output_gain_forgone_percent": 27.449968767586917,
+        "opposition_percent": 4.694906345478154,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 2.0961010704922955e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "equity",
+      "comparator": "no_automation",
+      "actual": {
+        "support_percent": 67.86651981196152,
+        "median_lifetime_CE_percent": 0.5452481380458862,
+        "mean_lifetime_CE_percent": 2.260947330882207,
+        "year10_output_percent": 8.46189003606273,
+        "share_untaxed_output_gain_forgone_percent": 14.44982642080547,
+        "opposition_percent": 32.13348018803845,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.545430450278218e-13
+    },
+    {
+      "country": "ea",
+      "taxRate": 10,
+      "use": "equity",
+      "comparator": "base",
+      "actual": {
+        "support_percent": 76.85398080795841,
+        "median_lifetime_CE_percent": 1.2802172870311503,
+        "mean_lifetime_CE_percent": -0.011699040706663347,
+        "year10_output_percent": 8.46189003606273,
+        "share_untaxed_output_gain_forgone_percent": 14.44982642080547,
+        "opposition_percent": 23.14601919204158,
+        "indifference_percent": 0
+      },
+      "maxAbsoluteGap": 1.545430450278218e-13
+    }
+  ],
+  "uniformHoldout": {
+    "us": {
+      "omega": 1.45,
+      "maxAbsoluteCEPercentagePoints": 0.0022191551885590854,
+      "weightedMeanAbsoluteCEPercentagePoints": 0.0000024383210811898787,
+      "supportPredicted": 89.44698970681402,
+      "supportDirect": 89.44698970681402,
+      "meanCEPredicted": 2.8262804771968053,
+      "meanCEDirect": 2.8262829025861835,
+      "differentVotePopulationPercentagePoints": 0,
+      "maxMacroLogPercentagePointGap": 3.1981362003108416e-11
+    },
+    "ea": {
+      "omega": 1.45,
+      "maxAbsoluteCEPercentagePoints": 0.0002891797907551563,
+      "weightedMeanAbsoluteCEPercentagePoints": 0.0000022385204075981576,
+      "supportPredicted": 53.63313039344256,
+      "supportDirect": 53.63313039344256,
+      "meanCEPredicted": 3.5761768253697706,
+      "meanCEDirect": 3.576179051065685,
+      "differentVotePopulationPercentagePoints": 0,
+      "maxMacroLogPercentagePointGap": 1.1944438493838305e-11
+    }
+  },
+  "nativeFDStrictGate": {
+    "us": {
+      "country": "us",
+      "method": "native_fd",
+      "state_count": 140000,
+      "weight_sum": 1.0000000000000004,
+      "threshold_test_g_fraction": 1e-11,
+      "ce_145_max_abs_err_fraction": 0.000005278181392469605,
+      "ce_145_grid_share_over_gate": 0.9992071428571428,
+      "ce_145_max_abs_err_pct": 0.0005278181392469605,
+      "ce_145_weighted_mean_abs_err_pct": 0.0000028280576847055906,
+      "ce_145_rms_err_pct": 0.0000031142842517405945,
+      "min_slope": 9.032559197411647,
+      "max_slope": 27.76572539087369,
+      "nonpositive_slope_states": 0,
+      "flat_states": 0,
+      "nonpositive_slope_mass_pct": 0,
+      "weight_positive_states": 138100,
+      "pure_support_pct": 12.215751204851326,
+      "baseline_support_pct": 38.72687748927923,
+      "direct_test_support_pct": 89.44698970681402,
+      "cdf_at_1_pct": 12.215751204851326,
+      "cdf_at_1_3_pct": 38.72687748927923,
+      "majority_root_omega": 1.3519908190747187,
+      "max_curve_diff_paper_pp": 0.003608876517528614,
+      "max_curve_cdf_ballot_diff_pp": 0,
+      "state_id_max_direct_error": 6693,
+      "weight_at_max_direct_error": 1.6697282861909938e-9,
+      "max_direct_error_in_positive_mass_states_g": 0.000005278181392469605,
+      "p99_absolute_direct_error_g": 4.120145797870123e-8,
+      "paper_baseline_support_pct": 38.72687748927923,
+      "omega_at_max_published_curve_gap": 1.251,
+      "n_curve_cells_differing_at_1e_8_pp": 3,
+      "passed": false,
+      "mass_at_median_pct": 0.012787312435285742,
+      "support_immediately_below_median_pct": 49.98924680154132,
+      "support_inclusive_at_median_pct": 50.0020341139766
+    },
+    "ea": {
+      "country": "ea",
+      "method": "native_fd",
+      "state_count": 140000,
+      "weight_sum": 0.9999999999999998,
+      "threshold_test_g_fraction": 1e-11,
+      "ce_145_max_abs_err_fraction": 0.00010302672545442704,
+      "ce_145_grid_share_over_gate": 0.9996857142857143,
+      "ce_145_max_abs_err_pct": 0.010302672545442704,
+      "ce_145_weighted_mean_abs_err_pct": 0.000002596696842024566,
+      "ce_145_rms_err_pct": 0.000002679826661217391,
+      "min_slope": 5.721918792583823,
+      "max_slope": 24.12667004093188,
+      "nonpositive_slope_states": 0,
+      "flat_states": 0,
+      "nonpositive_slope_mass_pct": 0,
+      "weight_positive_states": 111907,
+      "pure_support_pct": 20.873239087968106,
+      "baseline_support_pct": 32.023960346321054,
+      "direct_test_support_pct": 53.63313039344256,
+      "cdf_at_1_pct": 20.873239087968106,
+      "cdf_at_1_3_pct": 32.023960346321054,
+      "majority_root_omega": 1.436150845359923,
+      "max_curve_diff_paper_pp": 0.0020667339802358242,
+      "max_curve_cdf_ballot_diff_pp": 0,
+      "state_id_max_direct_error": 133000,
+      "weight_at_max_direct_error": 2.988864711284013e-11,
+      "max_direct_error_in_positive_mass_states_g": 0.00010302672545442704,
+      "p99_absolute_direct_error_g": 3.558013755622369e-8,
+      "paper_baseline_support_pct": 32.023960346321054,
+      "omega_at_max_published_curve_gap": 1.44,
+      "n_curve_cells_differing_at_1e_8_pp": 5,
+      "passed": false,
+      "mass_at_median_pct": 0.08367450121357892,
+      "support_immediately_below_median_pct": 49.91964235379267,
+      "support_inclusive_at_median_pct": 50.003316855006254
+    }
+  },
+  "referenceManifestFilesChecked": 36,
+  "evidence": "Saved-output extraction only. No model solve or household recursion executed.",
+  "selectedForThresholdPublication": "tangent",
+  "artifactBytes": 27622091,
+  "payloadRawSha256": "54bbfbc3e9362abf8a9a76e702ca9be127c60165d979044fd7b3d1017b0c5811",
+  "status": "endpoint extraction verified; interpolation approximation quantified"
+}

@@ -48,7 +48,7 @@
     return result;
   }
 
-  function evaluate(countryKey, profile, omega, strength = 1) {
+  function evaluate(countryKey, profile, omega, strength = 1, visitState) {
     const country = countryAndStrength(countryKey, profile, strength);
     const targetActive = profile !== "uniform" && strength > 0;
     const [ua, ub, ut] = bracket(country.scenarios.uniform, omega);
@@ -61,6 +61,7 @@
       const u = lerp(ua.ce[i], ub.ce[i], ut);
       const ce = blend === 0 ? u : lerp(u, lerp(ta.ce[i], tb.ce[i], tt), blend);
       const w = p[i], ownerIndex = g.owner[i] ? 1 : 2;
+      if (visitState) visitState(i, ce, w);
       ceSum[0] += w * ce; ceSum[ownerIndex] += w * ce;
       ceSum[3] += g.low[i] * ce; ceSum[4] += g.middle[i] * ce; ceSum[5] += g.high[i] * ce;
       if (ce > 0) {
@@ -99,6 +100,93 @@
     return result;
   }
 
+  const replacementProfiles = ["low", "middle", "high"];
+  function replacementShares(weights) {
+    if (!Array.isArray(weights) || weights.length !== 3 || weights.some(x => !Number.isFinite(x) || x < 0 || x > 1)) {
+      throw new RangeError("Three nonnegative replacement shares are required.");
+    }
+    const total = weights.reduce((sum, x) => sum + x, 0);
+    if (total > 1 + 1e-12) throw new RangeError("Targeted replacement shares cannot exceed one.");
+    // Floating point addition can exceed one by a few ulps for valid sliders.
+    return total > 1 ? weights.map(x => x / total) : weights.slice();
+  }
+  function replacementBounds(weights) {
+    const shares = replacementShares(weights);
+    return shares[1] > 0 ? [1.3, 1.3] : shares[0] + shares[2] > 0 ? [1, 1.3] : [1, 2];
+  }
+  function replacementEfficiencyWeights(countryKey, weights) {
+    const shares = replacementShares(weights);
+    const result = efficiencyWeights(countryKey, "uniform", 0).map(x => x * (1 - shares.reduce((sum, x) => sum + x, 0)));
+    for (let j = 0; j < shares.length; j++) {
+      if (shares[j] === 0) continue;
+      const target = efficiencyWeights(countryKey, replacementProfiles[j], 1);
+      for (let g = 0; g < 3; g++) result[g] += shares[j] * target[g];
+    }
+    return result;
+  }
+
+  // Each slider allocates weight to a saved, normalized displacement profile.
+  // The unallocated weight remains uniform; population votes are computed only
+  // after combining the household CE values, never by mixing aggregate votes.
+  function evaluateReplacement(countryKey, weights, omega, visitState) {
+    const shares = replacementShares(weights), active = shares.map((x, j) => x > 0 ? j : -1).filter(j => j >= 0);
+    const [lo, hi] = replacementBounds(shares);
+    if (!Number.isFinite(omega) || omega < lo - 1e-10 || omega > hi + 1e-10) {
+      throw new RangeError("This replacement mixture is outside the saved efficiency range.");
+    }
+    // Reuse the original arithmetic on pure and uniform/one-profile cases so
+    // previously shared endpoints and blends retain their exact results.
+    if (active.length <= 1) {
+      const j = active[0];
+      const result = evaluate(countryKey, j === undefined ? "uniform" : replacementProfiles[j], omega, j === undefined ? 0 : shares[j], visitState);
+      result.replacementWeights = shares;
+      return result;
+    }
+    const country = countryAndStrength(countryKey, "uniform", 0);
+    const uniformShare = Math.max(0, 1 - shares.reduce((sum, x) => sum + x, 0));
+    const parts = [{profile: "uniform", weight: uniformShare}, ...active.map(j => ({profile: replacementProfiles[j], weight: shares[j]}))]
+      .filter(x => x.weight > 0).map(x => ({...x, nodes: bracket(country.scenarios[x.profile], omega)}));
+    const g = groupWeights(countryKey, country), p = country.weights;
+    const yesMass = new Float64Array(6), ceSum = new Float64Array(6);
+    let negative = 0, indifferent = 0;
+    for (let i = 0; i < country.n; i++) {
+      let ce = 0;
+      for (const part of parts) {
+        const [a, b, t] = part.nodes;
+        ce += part.weight * lerp(a.ce[i], b.ce[i], t);
+      }
+      const w = p[i], ownerIndex = g.owner[i] ? 1 : 2;
+      if (visitState) visitState(i, ce, w);
+      ceSum[0] += w * ce; ceSum[ownerIndex] += w * ce;
+      ceSum[3] += g.low[i] * ce; ceSum[4] += g.middle[i] * ce; ceSum[5] += g.high[i] * ce;
+      if (ce > 0) {
+        yesMass[0] += w; yesMass[ownerIndex] += w;
+        yesMass[3] += g.low[i]; yesMass[4] += g.middle[i]; yesMass[5] += g.high[i];
+      } else if (ce < 0) negative += w; else indifferent += w;
+    }
+    const groups = {};
+    for (let j = 0; j < groupKeys.length; j++) {
+      groups[groupKeys[j]] = {mass: g.mass[j], populationPercent: 100 * g.mass[j],
+        support: 100 * yesMass[j] / g.mass[j], meanCE: ceSum[j] / g.mass[j]};
+    }
+    const macro = {};
+    for (const key of Object.keys(parts[0].nodes[0].macro)) {
+      macro[key] = parts[0].nodes[0].macro[key].map((_, q) => {
+        let value = 0;
+        for (const part of parts) {
+          const [a, b, t] = part.nodes;
+          value += part.weight * lerp(a.macro[key][q], b.macro[key][q], t);
+        }
+        return value;
+      });
+    }
+    return {country: countryKey, profile: "mixture", omega, strength: 1 - uniformShare, replacementWeights: shares,
+      support: 100 * yesMass[0] / g.mass[0], opposition: 100 * negative / g.mass[0], indifferent: 100 * indifferent / g.mass[0],
+      meanCE: groups.all.meanCE, groups, macro, savedNode: false,
+      interpolation: {replacementProfiles: parts.map(part => ({profile: part.profile, weight: part.weight,
+        omegaNodes: [part.nodes[0].omega, part.nodes[1].omega], logOmegaWeight: part.nodes[2]})), mixtureHasIndependentHoldout: false}};
+  }
+
   function effectiveOmega(countryKey, profile, strength, omegaGroups) {
     if (!Array.isArray(omegaGroups) || omegaGroups.length !== 3 || omegaGroups.some(x => !(x > 0 && Number.isFinite(x)))) {
       throw new RangeError("Three positive worker-group efficiency ratios are required.");
@@ -107,7 +195,7 @@
     return Math.exp(weights.reduce((sum, w, j) => sum + w * Math.log(omegaGroups[j]), 0));
   }
 
-  function evaluatePolicy(countryKey, use, taxRate, comparator = "no_automation", cashShare = 0.5) {
+  function evaluatePolicy(countryKey, use, taxRate, comparator = "no_automation", cashShare = 0.5, visitState) {
     const country = data.countries[countryKey];
     if (!country || !country.policy) throw new Error("Unknown country or missing policy data.");
     const policy = country.policy;
@@ -134,6 +222,7 @@
       const reference = againstNoAutomation ? 0 : lerp(base.ce[i], other.ce[i], fraction);
       const ce = identicalExperiments ? 0 : candidate - reference;
       const w = p[i], ownerIndex = g.owner[i] ? 1 : 2;
+      if (visitState) visitState(i, ce, w);
       absoluteCESum += w * candidate;
       if (candidate > 0) absoluteYes += w;
       ceSum[0] += w * ce; ceSum[ownerIndex] += w * ce;
@@ -167,5 +256,6 @@
         policy5PercentIsIndependentHoldout: false, mixtureHasIndependentHoldout: false}};
   }
 
-  root.ExplorerModel = {evaluate, bracket, effectiveOmega, efficiencyWeights, evaluatePolicy};
+  root.ExplorerModel = {evaluate, bracket, effectiveOmega, efficiencyWeights, evaluatePolicy,
+    evaluateReplacement, replacementEfficiencyWeights, replacementBounds};
 })(globalThis);

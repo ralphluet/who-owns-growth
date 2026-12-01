@@ -1,47 +1,58 @@
 {
   "packagingOnly": true,
   "exactFloat64RoundTrip": true,
-  "sourceArraySha256": "54bbfbc3e9362abf8a9a76e702ca9be127c60165d979044fd7b3d1017b0c5811",
-  "sourceVectorCount": 24,
-  "sourceFloatCount": 3360000,
-  "initialCompressedBytes": 7596700,
-  "totalCompressedBytes": 20256362,
+  "sourceVectorCount": 20,
+  "sourceFloatCount": 2800000,
+  "release": {
+    "validationPassed": true,
+    "publicationReady": true,
+    "stagingOnly": false,
+    "reviewRequired": false,
+    "validatedAtUTC": "2026-12-01T20:44:59.343755+00:00",
+    "validationSha256": "43d588f99fd8428e83fae58ac40cacba3c7180f45f81c7a03c5aedd9098b0e00",
+    "publicationReviewSha256": "da0cdfe341ef205acaff00ad6edd206429b4f953f399561491b36117f2d0023b",
+    "publishedBaselineDifferenceReviewed": true
+  },
   "chunks": [
     {
       "id": "us-common",
-      "bytes": 1577968,
+      "bytes": 1578380,
       "floatCount": 280000,
-      "sha256": "2a71822125f89a78066b0073d1e096d221105631a6cd5ff0b7cbbd0de9642f06"
+      "sha256": "9386b997ac4c0a7a060ce559c8e1e0fea39eec9fe9c01424240506415172b3ce"
     },
     {
       "id": "us-technology",
-      "bytes": 6018732,
-      "floatCount": 980000,
-      "sha256": "4ac470d71d370518735aed5a9d46282e8dd9f358c5b7e495531714403bc77260"
+      "bytes": 4295195,
+      "floatCount": 700000,
+      "sha256": "e116df069597f1473c8af8b06d03052134869d04706a3849c56543d55285b159"
     },
     {
       "id": "us-policy",
-      "bytes": 2574075,
+      "bytes": 2573861,
       "floatCount": 420000,
-      "sha256": "83bf02ef20e7887d60a85fc7525c656b521e7da2a32e6ad4b4cb372b179697f9"
+      "sha256": "7da12124d732780518e30f1bb859dc205dcecc5e1371d07475efb99ec6cef237"
     },
     {
       "id": "ea-common",
-      "bytes": 1461576,
+      "bytes": 1461484,
       "floatCount": 280000,
-      "sha256": "421a511f0015339faa6132cb3cb9f4e49a4b2cced4219f11c94cd9632d6e9ddd"
+      "sha256": "ecfbcaec366910971234a47b823303c564e0e0991daa335249d9dfd2c900a85e"
     },
     {
       "id": "ea-technology",
-      "bytes": 6039144,
-      "floatCount": 980000,
-      "sha256": "ec47adef93ad49a66f89c91052d991ef07c162ff8f061e686e682ca6dd9035ff"
+      "bytes": 4307441,
+      "floatCount": 700000,
+      "sha256": "4766997fea31efd2a5d37d4124b11e482db3afee01b1b7fe764c2694b94726f6"
     },
     {
       "id": "ea-policy",
-      "bytes": 2584867,
+      "bytes": 2585093,
       "floatCount": 420000,
-      "sha256": "3876a247a70140f370a33fe10217d6a8046a641c03c63583083061d3b8d84441"
+      "sha256": "9c68f036de9df60905d5b28c57d7a1af8f49296af3ba3d335903bbeed5637315"
     }
-  ]
+  ],
+  "createdAtUTC": "2026-12-01T20:45:45.926505+00:00",
+  "initialCompressedBytes": 8447436,
+  "totalCompressedBytes": 16801454,
+  "sourceArraySha256": "a5235ffec4dc2d049603c392fa2fda8faca13562a7f557eb7b255f8014d1b165"
 }

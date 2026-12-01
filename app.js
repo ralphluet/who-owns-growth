@@ -3,6 +3,19 @@
   const $ = id => document.getElementById(id);
   const initial = () => ({mode:'joint',country:'us',replacementWeights:[0,0,0],replacementHeterogeneous:false,omega:1.3,heterogeneous:false,omegaGroups:[1.3,1.3,1.3],taxRate:0,revenueUse:'cash',cashShare:.5,comparator:'no_automation',outcome:'Y',groupOutcome:'wages',distributionOutcome:'welfare',distributionFullRange:false});
   let state = initial(), data, current, benchmark, scheduled = false, renderGeneration = 0;
+  let methodRequested = location.hash === '#method';
+  function showMethod(){
+    const panel=$('method');
+    panel.open=true;
+    if($('explorer').hidden){methodRequested=true;return;}
+    methodRequested=false;
+    panel.scrollIntoView({block:'start'});
+    panel.querySelector('summary').focus({preventScroll:true});
+  }
+  document.querySelector('.method-link').addEventListener('click',event=>{
+    event.preventDefault();
+    showMethod();
+  });
   const policyNames = {cash:'Cash transfers',equity:'Capital grants',mix:'Cash and capital grants',public:'Government purchases'};
   const comparatorNames = {no_automation:'no automation',base:'untaxed automation',cash:'cash transfers at the same tax rate',equity:'capital grants at the same tax rate',public:'government purchases at the same tax rate'};
   const metricNames = {Y:'Output',C:'Consumption',I:'Investment',K:'Productive capital',wF:'Wage paid by firms',wH:'Household wage index',q:'Installed-capital price'};
@@ -233,9 +246,10 @@
     ['capital','income'].forEach(kind=>{const el=$(kind+'-distribution-chart');el.addEventListener('pointermove',event=>{const rect=el.getBoundingClientRect(),width=chartGeometry[kind].width;inspectDistribution(kind,clamp(((event.clientX-rect.left)*width/rect.width-48)/(width-65)*100,0,100));});el.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();inspectDistribution(kind,event.key==='Home'?0:event.key==='End'?100:clamp(inspectedPercentile[kind]+(event.key==='ArrowRight'?1:-1),0,100));}});});
     $('reset').addEventListener('click',()=>{state=initial();$('range-change').textContent='';queue();});$('download').addEventListener('click',download);
     $('retry-data').addEventListener('click',queue);
-    window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#experiment=')){readHash();enforceBounds(false);queue();}});
+    window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#experiment=')){readHash();enforceBounds(false);queue();}else if(location.hash==='#method'){showMethod();}});
     window.addEventListener('resize',queue);
     $('loading').hidden=true;$('explorer').hidden=false;$('mobile-readout').hidden=false;render();
+    if(methodRequested)requestAnimationFrame(showMethod);
   }
   function initialFailure(error){
     $('loading').textContent='The saved model could not load. '+error.message+' ';

@@ -49,15 +49,19 @@ The charts use the Figure 4 definitions and presentation. The default welfare ax
 
 ## Earnings-group outcomes
 
-The group selector shows wages at year ten, extra asset income over the first ten years, median lifetime welfare (the default), and group expected-utility welfare. Worker groups use fixed fractional initial earnings-tercile memberships and exclude entrepreneurs.
-
-Group expected-utility welfare first averages individual changes in expected lifetime utility, then converts that change into one common percentage consumption compensation: `1000 * sum(weight * membership * dv) / sum(weight * membership * D0)` in the archive's shock units. It is not the mean of household-specific CE percentages. At the US baseline, low earners have common CE −1.02%, versus mean individual CE +1.02%; their median is −1.23% and 22.44% gain. Group mean individual CE remains available in downloads under `meanCE`; `commonCE` is the group expected-utility measure. The overall summary and Figure 4-style percentile curves retain explicitly labeled mean individual welfare.
+The group selector shows wages at year ten, extra asset income over the first ten years, and median lifetime welfare (the default). Worker groups use fixed fractional initial earnings-tercile memberships and exclude entrepreneurs.
 
 Medians use the combined individual welfare values and the first value reaching half the group’s population mass. They are never interpolated from saved medians. All welfare statistics use the selected ballot comparator.
 
 Extra asset income sums additional maintained-capital payouts and credited realized liquid returns on fixed initial holdings, over the first forty quarters including announcement. It is divided by the group's initial total wealth: productive-capital value plus liquid assets, net of debt (`q_ss*k + b`). Thus 100% means ten years of additional asset income equal initial wealth. This is the ratio of group total extra payouts to group total initial wealth, not a population-weighted mean of household percentage ratios. It excludes later saving, trading, direct transfers and terminal productive-capital revaluation. Liquid returns include the announcement profit-claim revaluation credited to that portfolio. Each selected policy contributes its own equilibrium price response. Like wages, this measure stays relative to no automation regardless of the welfare comparator. Actual income from evolving initial-cohort portfolios would require a separate household-policy and forward-distribution replay; this chart does not claim that result.
 
 These statistics use validated saved household results and transition paths; no new model solve is required.
+
+## Where asset gains go
+
+A separate chart ranks all households by initial total net wealth and shows each population decile’s share of cumulative extra asset payouts and valuation gains. It also reports the top 10% and top 1% shares. This uses all households, including entrepreneurs, and proportional splitting of equal-wealth boundary atoms. It is an initial-portfolio exposure calculation relative to no automation: maintained-capital payouts plus credited liquid returns over the first forty quarters, plus terminal productive-capital revaluation. The announcement capital-price jump is not added a second time; liquid returns already include the announcement profit-claim revaluation.
+
+Shares preserve negative contributions and sum to 100%. When aggregate extra gains are nonpositive or numerically negligible, the chart instead reports each decile’s contribution relative to aggregate initial wealth. Initial ranks and holdings stay fixed; subsequent saving/trading and direct policy transfers are excluded. At the baseline, the top wealth decile receives about 85.08% of gains in the US and 73.86% in the euro area; top-percentile shares are 28.79% and 17.29%.
 
 ## Data and deployment
 

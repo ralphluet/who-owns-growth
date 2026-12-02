@@ -107,7 +107,7 @@
     }else if(outcome==='returns'){
       vals=keys.map(k=>current.cumulativeAssetIncome.groups[k]);
       title='Extra asset income over ten years';
-      note='Cumulative extra asset payouts and credited liquid returns, relative to no automation, on each group’s initial holdings. 100% equals one year of initial disposable income. This group average can be concentrated among a few owners. Later portfolio choices, terminal capital revaluation and direct transfers are excluded.';
+      note='Cumulative extra asset payouts and credited liquid returns over ten years, relative to no automation, as % of each group’s initial total wealth: productive capital plus liquid assets, net of debt. Initial holdings stay fixed. Later portfolio choices, terminal capital revaluation and direct transfers are excluded.';
     }else{
       const median=outcome==='median',medians=median?earningsMedians():null;
       vals=keys.map(k=>median?medians[k]:current.groups[k].commonCE);
@@ -123,7 +123,7 @@
     vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
     $('group-chart').innerHTML=s+'</svg>';
     $('group-chart').setAttribute('aria-label',title);
-    $('group-subtitle').textContent=outcome==='returns'?'Cumulative gain (% of initial annual income)':outcome==='wages'?'Wage change at year ten (log %)':outcome==='median'?'Lifetime welfare (% of permanent consumption)':'Common consumption equivalent (%)';
+    $('group-subtitle').textContent=outcome==='returns'?'Cumulative gain (% of initial total wealth)':outcome==='wages'?'Wage change at year ten (log %)':outcome==='median'?'Lifetime welfare (% of permanent consumption)':'Common consumption equivalent (%)';
     $('group-note').textContent=note;
   }
   const chartGeometry={}, inspectedPercentile={capital:50,income:50};
@@ -194,7 +194,7 @@
     groupMedians=null;
     current=ExplorerModel.evaluateJoint(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare,(i,ce,w)=>{householdCE[i]=ce;distribution.add(i,ce,w);});
     current.distribution=distribution.finish();
-    current.cumulativeAssetIncome={horizonYears:10,horizonQuarters:40,includesAnnouncement:true,definitions:ExplorerReturns.incomeDefinitions,unit:'percent of initial group annual disposable income',basis:'no_automation',method:'Extra payouts and credited liquid returns on fixed initial holdings; excludes terminal productive-capital revaluation and direct transfers',groups:ExplorerReturns.earningsIncome(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
+    current.cumulativeAssetIncome={horizonYears:10,horizonQuarters:40,includesAnnouncement:true,definitions:ExplorerReturns.wealthIncomeDefinitions,unit:'percent of initial group total wealth (net of debt)',basis:'no_automation',method:'Extra payouts and credited liquid returns on fixed initial holdings; excludes terminal productive-capital revaluation and direct transfers',groups:ExplorerReturns.earningsIncomeOnWealth(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
     const commonCE=ExplorerGroupWelfare.evaluate(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare);
     for(const key of ['low','middle','high'])current.groups[key].commonCE=commonCE[key];
     current.welfareDefinitions={meanCE:'Population-weighted mean of individual consumption-equivalent percentages',commonCE:ExplorerGroupWelfare.definitions};

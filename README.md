@@ -43,17 +43,21 @@ The common group-wage representation is compared with the earlier explorer in th
 
 ## Distribution charts
 
-Two percentile charts show mean lifetime welfare or the share gaining, ranked by initial productive capital and initial net noncapital income (after-tax earnings plus entrepreneurial payouts). They include all households, including nonowners and entrepreneurs. Equal-valued states are pooled; each step spans its initial population mass. Rankings remain fixed across parameter settings.
+Two percentile charts show mean individual lifetime welfare or the share gaining, ranked by initial productive capital and initial net noncapital income (after-tax earnings plus entrepreneurial payouts). They include all households, including nonowners and entrepreneurs. Equal-valued states are pooled; each step spans its initial population mass. Rankings remain fixed across parameter settings.
 
 The charts use the Figure 4 definitions and presentation. The default welfare axis is −2% to +6%; triangles mark clipped values. Full-range mode, hover/keyboard readouts, top-decile summaries and JSON downloads retain the complete values. The area under either support curve reproduces aggregate support; the population-weighted welfare curve reproduces mean individual welfare.
 
 ## Earnings-group outcomes
 
-The group selector shows wages at year ten, cumulative asset returns over the first ten years, median lifetime welfare, and mean lifetime welfare. Worker groups use the same fixed fractional earnings-tercile memberships as the support chart and exclude entrepreneurs. Welfare is population-weighted individual consumption-equivalent welfare relative to the selected ballot alternative. Medians are calculated from the combined individual welfare values, using the first value reaching half the group’s population mass; saved medians are never interpolated.
+The group selector shows wages at year ten, extra asset income over the first ten years, median lifetime welfare (the default), and group expected-utility welfare. Worker groups use fixed fractional initial earnings-tercile memberships and exclude entrepreneurs.
 
-Positive mean welfare need not imply that most households in a group gain. At the US baseline, low earners’ mean welfare is +1.02%, their median is −1.23%, and 22.44% gain. Large gains among capital owners raise the mean.
+Group expected-utility welfare first averages individual changes in expected lifetime utility, then converts that change into one common percentage consumption compensation: `1000 * sum(weight * membership * dv) / sum(weight * membership * D0)` in the archive's shock units. It is not the mean of household-specific CE percentages. At the US baseline, low earners have common CE −1.02%, versus mean individual CE +1.02%; their median is −1.23% and 22.44% gain. Group mean individual CE remains available in downloads under `meanCE`; `commonCE` is the group expected-utility measure. The overall summary and Figure 4-style percentile curves retain explicitly labeled mean individual welfare.
 
-Cumulative asset returns sum extra asset payouts and terminal capital revaluation over the first forty quarters (including the announcement quarter), divided by initial group net wealth. This uses fixed initial capital holdings, liquid savings and debt, and each selected policy’s equilibrium prices. It excludes later saving, reinvestment, portfolio changes and direct cash or capital grants. It is an asset-price exposure calculation; lifetime welfare also includes household choices and transfers. Like wages, this measure stays relative to no automation regardless of the welfare ballot comparator. The data are derived from the validated saved transition paths; no new model solve is required.
+Medians use the combined individual welfare values and the first value reaching half the group’s population mass. They are never interpolated from saved medians. All welfare statistics use the selected ballot comparator.
+
+Extra asset income sums additional maintained-capital payouts and credited realized liquid returns on fixed initial holdings, over the first forty quarters including announcement. It is divided by one year of the group's initial disposable income: four times the sum of initial quarterly after-tax noncapital income, net capital income and net liquid income. Thus 100% means ten years of additional asset income equal one initial year’s income. This pooled group measure retains ownership exposure relative to income. It excludes later saving, trading, direct transfers and terminal productive-capital revaluation. Liquid returns include the announcement profit-claim revaluation credited to that portfolio. Each selected policy contributes its own equilibrium price response. Like wages, this measure stays relative to no automation regardless of the welfare comparator. Actual income from evolving initial-cohort portfolios would require a separate household-policy and forward-distribution replay; this chart does not claim that result.
+
+These statistics use validated saved household results and transition paths; no new model solve is required.
 
 ## Data and deployment
 

@@ -105,14 +105,14 @@
       title='Wage rates by earnings state at year ten';
       note='Wage rates by earnings state at year ten, weighted by fixed worker memberships. Log % relative to no automation. These are not earnings paths of initial cohorts.';
     }else if(outcome==='returns'){
-      vals=keys.map(k=>current.cumulativeAssetReturns.groups[k]);
-      title='Cumulative asset returns over ten years';
-      note='Extra asset payouts and capital revaluation over ten years (40 quarters, including announcement), as % of each group’s initial net wealth, relative to no automation. Initial portfolios are held fixed; subsequent saving, reinvestment and cash or capital grants are excluded.';
+      vals=keys.map(k=>current.cumulativeAssetIncome.groups[k]);
+      title='Extra asset income over ten years';
+      note='Cumulative extra asset payouts and credited liquid returns, relative to no automation, on each group’s initial holdings. 100% equals one year of initial disposable income. This group average can be concentrated among a few owners. Later portfolio choices, terminal capital revaluation and direct transfers are excluded.';
     }else{
       const median=outcome==='median',medians=median?earningsMedians():null;
-      vals=keys.map(k=>median?medians[k]:current.groups[k].meanCE);
-      title=`${median?'Median':'Mean'} lifetime welfare by initial earnings group`;
-      note=`Population-weighted ${median?'median':'mean'} welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. ${median?'Half the group has welfare at or below its median.':'Large gains among capital owners can raise the mean even when most households in a group lose.'}`;
+      vals=keys.map(k=>median?medians[k]:current.groups[k].commonCE);
+      title=`${median?'Median lifetime':'Group expected-utility'} welfare by initial earnings group`;
+      note=median?`Population-weighted median welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. Half the group has welfare at or below its median.`:`The change in the group’s average expected lifetime utility, expressed as a common % change in each household’s baseline permanent consumption. Relative to ${comparatorNames[state.comparator]}. Utility changes are averaged before converting to consumption equivalents.`;
     }
     const w=Math.max(300,$('group-chart').clientWidth),labels=w<370?['Low','Middle','High']:['Low earners','Middle earners','High earners'],h=266,L=43,R=9,T=28,B=48;
     let min=Math.min(0,...vals),max=Math.max(0,...vals);const pad=(max-min||1)*.2;min-=pad;max+=pad;
@@ -123,7 +123,7 @@
     vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
     $('group-chart').innerHTML=s+'</svg>';
     $('group-chart').setAttribute('aria-label',title);
-    $('group-subtitle').textContent=outcome==='returns'?'Extra return (% of initial group net wealth)':outcome==='wages'?'Wage change at year ten (log %)':'Lifetime welfare (% of permanent consumption)';
+    $('group-subtitle').textContent=outcome==='returns'?'Cumulative gain (% of initial annual income)':outcome==='wages'?'Wage change at year ten (log %)':outcome==='median'?'Lifetime welfare (% of permanent consumption)':'Common consumption equivalent (%)';
     $('group-note').textContent=note;
   }
   const chartGeometry={}, inspectedPercentile={capital:50,income:50};
@@ -132,7 +132,7 @@
     inspectedPercentile[kind]=percentile;
     const guide=$(kind+'-distribution-chart').querySelector('.percentile-guide'),xx=48+percentile/100*(geometry.width-65);
     if(guide){guide.setAttribute('x1',xx);guide.setAttribute('x2',xx);}
-    const label=`Percentiles ${row.percentileLow.toFixed(1)}–${row.percentileHigh.toFixed(1)}: ${pct(row.meanCE,true)} mean welfare · ${pct(row.support)} ${isPackageComparison()?'prefer this package':'gain'}.`;
+    const label=`Percentiles ${row.percentileLow.toFixed(1)}–${row.percentileHigh.toFixed(1)}: ${pct(row.meanCE,true)} mean individual welfare · ${pct(row.support)} ${isPackageComparison()?'prefer this package':'gain'}.`;
     if($(kind+'-distribution-readout').textContent!==label)$(kind+'-distribution-readout').textContent=label;
   }
   function distributionCharts(){
@@ -142,7 +142,7 @@
       const values=[...current.distribution.capital,...current.distribution.income].map(d=>d.meanCE);
       min=Math.min(0,...values);max=Math.max(0,...values);const pad=(max-min||1)*.07;min-=pad;max+=pad;
     }
-    const axisLabel=welfare?'Mean lifetime welfare (%)':isPackageComparison()?'Households preferring this package (%)':'Households gaining (%)';
+    const axisLabel=welfare?'Mean individual welfare (%)':isPackageComparison()?'Households preferring this package (%)':'Households gaining (%)';
     for(const kind of ['capital','income']){
       const rows=current.distribution[kind],width=Math.max(300,$(kind+'-distribution-chart').clientWidth),height=290,L=48,R=17,T=29,B=48;
       chartGeometry[kind]={width};
@@ -157,12 +157,12 @@
       svg+=`<path d="${path}" fill="none" stroke="#007b80" stroke-width="2.5" stroke-linejoin="round"/>`;
       if(welfare&&!state.distributionFullRange){
         let previous=0;
-        for(const row of rows){const clipped=row[key]>max?1:row[key]<min?-1:0;if(clipped&&clipped!==previous){const xx=clamp(x(row.percentileLow),L+4,width-R-4),yy=y(row[key]);svg+=`<path d="M${xx-4},${yy+clipped*7}L${xx},${yy}L${xx+4},${yy+clipped*7}Z" fill="#007b80"><title>Mean welfare ${pct(row.meanCE,true)}; outside displayed range</title></path>`;}previous=clipped;}
+        for(const row of rows){const clipped=row[key]>max?1:row[key]<min?-1:0;if(clipped&&clipped!==previous){const xx=clamp(x(row.percentileLow),L+4,width-R-4),yy=y(row[key]);svg+=`<path d="M${xx-4},${yy+clipped*7}L${xx},${yy}L${xx+4},${yy+clipped*7}Z" fill="#007b80"><title>Mean individual welfare ${pct(row.meanCE,true)}; outside displayed range</title></path>`;}previous=clipped;}
       }
       svg+=`<line class="percentile-guide" x1="${x(inspectedPercentile[kind])}" x2="${x(inspectedPercentile[kind])}" y1="${T}" y2="${height-B}" stroke="#b56230" stroke-dasharray="3 4"/><text x="${(L+width-R)/2}" y="${height-3}" text-anchor="middle">Initial ${kind} percentile</text></svg>`;
       $(kind+'-distribution-chart').innerHTML=svg;
       const top=rows.reduce((sum,d)=>sum+Math.max(0,Math.min(100,d.percentileHigh)-Math.max(90,d.percentileLow))*d[key],0)/10;
-      $(kind+'-distribution-summary').textContent=`${welfare?'Mean welfare':'Share gaining'}: ${pct(welfare?current.meanCE:current.support,welfare)} overall · ${pct(top,welfare)} in the highest ${kind} decile.`;
+      $(kind+'-distribution-summary').textContent=`${welfare?'Mean individual welfare':'Share gaining'}: ${pct(welfare?current.meanCE:current.support,welfare)} overall · ${pct(top,welfare)} in the highest ${kind} decile.`;
       if(!welfare&&isPackageComparison())$(kind+'-distribution-summary').textContent=$(kind+'-distribution-summary').textContent.replace('Share gaining','Share preferring this package');
       inspectDistribution(kind,inspectedPercentile[kind]);
     }
@@ -194,7 +194,10 @@
     groupMedians=null;
     current=ExplorerModel.evaluateJoint(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare,(i,ce,w)=>{householdCE[i]=ce;distribution.add(i,ce,w);});
     current.distribution=distribution.finish();
-    current.cumulativeAssetReturns={horizonYears:10,horizonQuarters:40,terminalPriceQuarter:39,includesAnnouncement:true,definitions:ExplorerReturns.definitions,unit:'percent of initial group net wealth',basis:'no_automation',method:'Fixed initial portfolios; extra payouts plus terminal capital revaluation; no reinvestment or direct transfers',groups:ExplorerReturns.earningsReturns(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
+    current.cumulativeAssetIncome={horizonYears:10,horizonQuarters:40,includesAnnouncement:true,definitions:ExplorerReturns.incomeDefinitions,unit:'percent of initial group annual disposable income',basis:'no_automation',method:'Extra payouts and credited liquid returns on fixed initial holdings; excludes terminal productive-capital revaluation and direct transfers',groups:ExplorerReturns.earningsIncome(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
+    const commonCE=ExplorerGroupWelfare.evaluate(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare);
+    for(const key of ['low','middle','high'])current.groups[key].commonCE=commonCE[key];
+    current.welfareDefinitions={meanCE:'Population-weighted mean of individual consumption-equivalent percentages',commonCE:ExplorerGroupWelfare.definitions};
     benchmark={macro:current.untaxedMacro};
     const taxLabel=state.taxRate===0?'Untaxed':`${state.taxRate.toFixed(1)}% tax · ${policyNames[state.revenueUse]}`;
     $('scenario-label').textContent=`${data.countries[state.country].label} · ${replacementLabel()} · Ω ${effectiveOmega().toFixed(2)} · ${taxLabel}`;

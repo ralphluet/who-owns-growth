@@ -22,3 +22,9 @@
 }
 
 .wordmark{grid-area:title}.top-label{grid-area:model}.method-link{grid-area:method}.author-credit{grid-area:authors;font-size:.875rem;line-height:1.45;color:var(--muted)}.author-credit a{text-underline-offset:3px;white-space:nowrap}
+
+.page-nav{grid-area:model;display:flex;align-items:center;gap:18px;border-left:1px solid var(--line);padding-left:30px;font-size:.875rem;white-space:nowrap}
+.page-nav a{color:var(--muted);text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.page-nav a:hover,.page-nav a[aria-current=page]{color:var(--teal);border-bottom-color:var(--teal)}
+@media(max-width:760px){.topbar{grid-template-areas:"title method" "authors authors" "model model"}.page-nav{padding:5px 0 0;border-left:0;gap:24px;font-size:.8rem}}
+@media(max-width:370px){.topbar{padding:12px 16px;column-gap:8px}}

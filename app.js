@@ -109,10 +109,10 @@
       title='Extra asset income over ten years';
       note='Cumulative extra asset payouts and credited liquid returns over ten years, relative to no automation, as % of each group’s initial total wealth: productive capital plus liquid assets, net of debt. Initial holdings stay fixed. Later portfolio choices, terminal capital revaluation and direct transfers are excluded.';
     }else{
-      const median=outcome==='median',medians=median?earningsMedians():null;
-      vals=keys.map(k=>median?medians[k]:current.groups[k].commonCE);
-      title=`${median?'Median lifetime':'Group expected-utility'} welfare by initial earnings group`;
-      note=median?`Population-weighted median welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. Half the group has welfare at or below its median.`:`The change in the group’s average expected lifetime utility, expressed as a common % change in each household’s baseline permanent consumption. Relative to ${comparatorNames[state.comparator]}. Utility changes are averaged before converting to consumption equivalents.`;
+      const medians=earningsMedians();
+      vals=keys.map(k=>medians[k]);
+      title='Median lifetime welfare by initial earnings group';
+      note=`Population-weighted median welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. Half the group has welfare at or below its median.`;
     }
     const w=Math.max(300,$('group-chart').clientWidth),labels=w<370?['Low','Middle','High']:['Low earners','Middle earners','High earners'],h=266,L=43,R=9,T=28,B=48;
     let min=Math.min(0,...vals),max=Math.max(0,...vals);const pad=(max-min||1)*.2;min-=pad;max+=pad;
@@ -123,8 +123,28 @@
     vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
     $('group-chart').innerHTML=s+'</svg>';
     $('group-chart').setAttribute('aria-label',title);
-    $('group-subtitle').textContent=outcome==='returns'?'Cumulative gain (% of initial total wealth)':outcome==='wages'?'Wage change at year ten (log %)':outcome==='median'?'Lifetime welfare (% of permanent consumption)':'Common consumption equivalent (%)';
+    $('group-subtitle').textContent=outcome==='returns'?'Cumulative gain (% of initial total wealth)':outcome==='wages'?'Wage change at year ten (log %)':'Lifetime welfare (% of permanent consumption)';
     $('group-note').textContent=note;
+  }
+  function assetGainsChart(){
+    const gains=current.assetGains, shares=gains.sharesDefined;
+    const vals=gains.bins.map(bin=>shares?bin.sharePercent:bin.gainPercentInitialWealth);
+    const w=Math.max(280,$('asset-gains-chart').clientWidth),h=w<500?280:300,L=45,R=15,T=30,B=55;
+    let min=Math.min(0,...vals),max=Math.max(0,...vals);const pad=(max-min||1)*.16;min-=pad;max+=pad;
+    const y=v=>T+(max-v)/(max-min)*(h-T-B),zero=y(0),step=(w-L-R)/10,bar=Math.min(42,step*.65);
+    const unit=shares?'Share of total extra asset gains (%)':'Contribution (% of initial wealth)';
+    let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Extra asset gains by initial wealth decile"><title>${unit}, by initial total wealth decile</title><text x="${L}" y="14" style="font-size:12px">${unit}</text>`;
+    for(let i=0;i<5;i++){const v=min+(max-min)*i/4,label=Number(v.toFixed(1)).toFixed(1);s+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${label}</text>`;}
+    s+=`<line x1="${L}" x2="${w-R}" y1="${zero}" y2="${zero}" stroke="#9fb3c1"/>`;
+    vals.forEach((v,i)=>{const x=L+(i+.5)*step,yy=y(v);s+=`<rect x="${x-bar/2}" y="${Math.min(zero,yy)}" width="${bar}" height="${Math.max(.5,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':i===9?'#2760aa':'#007b80'}"><title>Wealth decile ${i+1}: ${Number(v.toFixed(2)).toFixed(2)}%</title></rect><text x="${x}" y="${h-30}" text-anchor="middle" style="font-size:12px">${i+1}</text>`;if(w>=650||i===9)s+=`<text x="${x}" y="${v>=0?yy-7:yy+17}" text-anchor="middle" style="font-size:12px;fill:#172e42">${Number(v.toFixed(1)).toFixed(1)}</text>`;});
+    s+=`<text x="${(L+w-R)/2}" y="${h-4}" text-anchor="middle" style="font-size:12px">Initial wealth decile · 1 lowest, 10 highest</text></svg>`;
+    $('asset-gains-chart').innerHTML=s;
+    $('asset-gains-chart').setAttribute('aria-label',unit+' by initial wealth decile. '+vals.map((v,i)=>'Decile '+(i+1)+': '+v.toFixed(2)+'%.').join(' '));
+    $('asset-top10').textContent=shares?pct(gains.top10Share,false,1):'—';
+    $('asset-top1').textContent=shares?pct(gains.top1Share,false,1):'—';
+    $('asset-total').textContent=pct(gains.totalGainPercentWealth,true,1);
+    $('asset-share-status').hidden=shares;
+    $('asset-gains-note').textContent='All households ranked by initial total wealth: productive capital plus liquid assets, net of debt. Gains are cumulative extra payouts and valuation changes on initial holdings over ten years, relative to no automation. The change in capital value is measured at the end of the period; its announcement jump is not counted again. Negative bars are losses. Later portfolio choices and direct transfers are excluded.';
   }
   const chartGeometry={}, inspectedPercentile={capital:50,income:50};
   function inspectDistribution(kind,percentile){
@@ -195,9 +215,9 @@
     current=ExplorerModel.evaluateJoint(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare,(i,ce,w)=>{householdCE[i]=ce;distribution.add(i,ce,w);});
     current.distribution=distribution.finish();
     current.cumulativeAssetIncome={horizonYears:10,horizonQuarters:40,includesAnnouncement:true,definitions:ExplorerReturns.wealthIncomeDefinitions,unit:'percent of initial group total wealth (net of debt)',basis:'no_automation',method:'Extra payouts and credited liquid returns on fixed initial holdings; excludes terminal productive-capital revaluation and direct transfers',groups:ExplorerReturns.earningsIncomeOnWealth(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare)};
-    const commonCE=ExplorerGroupWelfare.evaluate(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.comparator,state.cashShare);
-    for(const key of ['low','middle','high'])current.groups[key].commonCE=commonCE[key];
-    current.welfareDefinitions={meanCE:'Population-weighted mean of individual consumption-equivalent percentages',commonCE:ExplorerGroupWelfare.definitions};
+    current.assetGains=ExplorerAssetGains.evaluate(state.country,replacementWeights(),effectiveOmega(),state.revenueUse,state.taxRate,state.cashShare);
+    current.assetGains.definitions=ExplorerAssetGains.definitions;
+    current.welfareDefinitions={meanCE:'Population-weighted mean of individual consumption-equivalent percentages',medianCE:'Population-weighted median of individual consumption-equivalent percentages'};
     benchmark={macro:current.untaxedMacro};
     const taxLabel=state.taxRate===0?'Untaxed':`${state.taxRate.toFixed(1)}% tax · ${policyNames[state.revenueUse]}`;
     $('scenario-label').textContent=`${data.countries[state.country].label} · ${replacementLabel()} · Ω ${effectiveOmega().toFixed(2)} · ${taxLabel}`;
@@ -221,7 +241,7 @@
     $('output').textContent=pct(current.macro.Y[40],true);$('wage').textContent=pct(current.macro.wF[40],true);$('welfare').textContent=pct(current.meanCE,true);
     $('mobile-support').textContent=pct(current.support);$('mobile-output').textContent=pct(current.macro.Y[40],true);
     $('mobile-support-label').textContent=policy?'Prefer':'Gain';
-    lineChart();supportChart();groupChart();distributionCharts();
+    lineChart();supportChart();groupChart();distributionCharts();assetGainsChart();
     const y=current.macro.Y[40],outputText=`Output ${y>=0?'rises':'falls'} by ${Math.abs(y).toFixed(1)} log percent after ten years.`;
     $('takeaway').textContent=current.indifferent>99.999999?`No household has a strict preference in this comparison. ${outputText}`:policy?`${current.support.toFixed(1)}% of households prefer this package to ${comparatorNames[state.comparator]}. ${outputText}`:`${current.support.toFixed(1)}% of households gain over their lifetimes compared with no automation. ${outputText} ${current.support>50?'A majority would support this experiment.':'Aggregate growth does not deliver a majority in favor of this experiment.'}`;
     $('extension-note').hidden=!state.heterogeneous;saveHash();

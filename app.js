@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const initial = () => ({mode:'joint',country:'us',replacementWeights:[0,0,0],replacementHeterogeneous:false,omega:1.3,heterogeneous:false,omegaGroups:[1.3,1.3,1.3],taxRate:0,revenueUse:'cash',cashShare:.5,comparator:'no_automation',outcome:'Y',groupOutcome:'wages',distributionOutcome:'support',distributionFullRange:false});
+  const initial = () => ({mode:'joint',country:'us',replacementWeights:[0,0,0],replacementHeterogeneous:false,omega:1.3,heterogeneous:false,omegaGroups:[1.3,1.3,1.3],taxRate:0,revenueUse:'cash',cashShare:.5,comparator:'no_automation',outcome:'Y',groupOutcome:'median',distributionOutcome:'support',distributionFullRange:false});
   let state = initial(), data, current, benchmark, scheduled = false, renderGeneration = 0;
   let householdCE, groupMedians;
   let methodRequested = location.hash === '#method';

@@ -17,6 +17,12 @@
     event.preventDefault();
     showMethod();
   });
+  document.querySelector('.wordmark').addEventListener('click',event=>{
+    event.preventDefault();window.scrollTo({top:0});
+  });
+  document.querySelector('.mobile-readout a').addEventListener('click',event=>{
+    event.preventDefault();$('results').scrollIntoView({block:'start'});
+  });
   const policyNames = {cash:'Cash transfers',equity:'Capital grants',mix:'Cash and capital grants',public:'Government purchases'};
   const comparatorNames = {no_automation:'no automation',base:'untaxed automation',cash:'cash transfers at the same tax rate',equity:'capital grants at the same tax rate',public:'government purchases at the same tax rate'};
   const metricNames = {Y:'Output',C:'Consumption',I:'Investment',K:'Productive capital',wF:'Wage paid by firms',wH:'Household wage index',q:'Installed-capital price'};
@@ -162,7 +168,7 @@
     }
     $('distribution-note').textContent=`Each step spans the population share at the same initial capital holding or income. Income includes after-tax earnings and entrepreneurial payouts. ${isPackageComparison()?'Gains are relative to '+comparatorNames[state.comparator]+'.':'Gains are relative to no automation.'} ${welfare&&!state.distributionFullRange?'The welfare axis matches Figure 4 (−2% to +6%); triangles mark values outside it. All averages and hover values use the full range. ':''}Move over a curve, or focus it and use the arrow keys, to inspect values.`;
   }
-  function saveHash(){const share={...state};delete share.outcome;delete share.groupOutcome;delete share.distributionOutcome;delete share.distributionFullRange;try{history.replaceState(null,'','#experiment='+encodeURIComponent(JSON.stringify(share)));}catch(_){} }
+  function saveHash(){const share={...state};delete share.outcome;delete share.groupOutcome;delete share.distributionOutcome;delete share.distributionFullRange;try{history.replaceState(null,'','#experiment='+encodeURIComponent(JSON.stringify(share)));ExplorerNavigation.sync();}catch(_){} }
   async function render(){
     scheduled=false;
     const generation=++renderGeneration, country=state.country, mode=state.mode;

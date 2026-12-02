@@ -16,6 +16,10 @@ python3 -m http.server 8000 --directory site --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000`. HTTP or HTTPS is required to fetch and verify the saved binary assets.
 
+## Building intuition
+
+`intuition.html` explains the first-order firm-wage decomposition and the economic role of each control. Select a term in the equation to see its mechanism. Navigation between the explorer and intuition page preserves the current experiment in the URL. The page uses no additional model data or new solves.
+
 ## Combined controls
 
 The November 30, 2026 calibration is fixed. Each economy has 140,000 household states. A common model with thirteen worker wage groups supplies all technology and policy responses.

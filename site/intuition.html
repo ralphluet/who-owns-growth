@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build intuition for wages, automation and policy in Who Owns Growth?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23007b80'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='44' font-family='Georgia' fill='white'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+  <title>Building intuition · Who Owns Growth?</title>
+  <link rel="stylesheet" href="style.css?v=20261202-intuition">
+  <link rel="stylesheet" href="intuition.css?v=20261202-intuition">
+</head>
+<body class="intuition-page">
+  <header class="topbar"><a class="wordmark" href="index.html" data-experiment-link="index.html">Who Owns Growth<span>?</span></a><nav class="page-nav" aria-label="Pages"><a href="index.html" data-experiment-link="index.html">Explorer</a><a href="intuition.html" data-experiment-link="intuition.html" aria-current="page">Building intuition</a></nav><a href="#intuition-method" class="method-link">How it works</a><div class="author-credit"><a href="https://www.luigibriglia.com/" target="_blank" rel="noopener noreferrer">Luigi-Maria Briglia</a> · <a href="https://www.ralphluetticke.com/" target="_blank" rel="noopener noreferrer">Ralph Luetticke</a> · <a href="https://sites.google.com/site/lukaszrachel/" target="_blank" rel="noopener noreferrer">Lukasz Rachel</a></div></header>
+  <main>
+    <div class="intuition-intro"><h1>Building intuition</h1><p>Automation can make production cheaper, but leaves workers competing for fewer tasks. Capital expansion can help wages recover as the economy adjusts. Whether a household gains also depends on the assets it owns and the income it receives over its lifetime.</p></div>
+
+    <section class="wage-equation" aria-labelledby="wage-equation-title">
+      <h2 id="wage-equation-title">What moves wages?</h2>
+      <p class="equation-intro">The first-order approximation for the wage paid by firms. Select a term to see its economic meaning.</p>
+      <div class="equation" role="group" aria-label="First-order firm wage: a times log Omega, minus a divided by one minus alpha, plus alpha times log capital, plus alpha times the difference between log utilization and log employment, plus log real marginal cost. Select a term for its explanation.">
+        <span class="equation-left" aria-hidden="true">ŵ<sup>F</sup><sub>t</sub> ≈</span>
+        <div class="wage-terms">
+          <button type="button" class="wage-term" data-channel="efficiency" aria-pressed="true" aria-controls="channel-explanation"><span class="term-math" aria-hidden="true">a<sub>t</sub> log Ω</span><span class="term-label">Efficiency gain</span></button>
+          <button type="button" class="wage-term displacement" data-channel="displacement" aria-pressed="false" aria-controls="channel-explanation"><span class="term-math" aria-hidden="true">− a<sub>t</sub> / (1 − ᾱ)</span><span class="term-label">Displacement</span></button>
+          <button type="button" class="wage-term" data-channel="capital" aria-pressed="false" aria-controls="channel-explanation"><span class="term-math" aria-hidden="true">+ ᾱ K̂<sub>t</sub></span><span class="term-label">Capital deepening</span></button>
+          <button type="button" class="wage-term" data-channel="utilization" aria-pressed="false" aria-controls="channel-explanation"><span class="term-math" aria-hidden="true">+ ᾱ (û<sub>t</sub> − N̂<sub>t</sub>)</span><span class="term-label">Utilization &amp; employment</span></button>
+          <button type="button" class="wage-term" data-channel="markup" aria-pressed="false" aria-controls="channel-explanation"><span class="term-math" aria-hidden="true">+ mĉ<sub>t</sub></span><span class="term-label">Inverse price markup</span></button>
+        </div>
+      </div>
+      <div class="channel-explanation" id="channel-explanation" aria-live="polite" aria-atomic="true"><h3>Efficiency: cheaper production strengthens labor demand</h3><ul><li>Higher Ω makes the newly automated tasks cheaper to perform. This raises productivity and supports wages on the tasks that remain with workers.</li><li>With a ten-percentage-point task shift and Ω = 1.30, this term adds 2.62 log percentage points at announcement, holding the other terms fixed.</li></ul></div>
+      <p class="notation">Hats denote log changes from the initial equilibrium. <i>a</i> is the increase in the automated task share; <i>ᾱ</i> is its initial level. <i>K</i> is installed capital, <i>u</i> its utilization, <i>N</i> effective employment, and <i>mc</i> real marginal cost (the inverse price markup). The explorer reports log changes multiplied by 100.</p>
+      <p class="wage-distinction"><strong>From firms to households.</strong> The wage workers receive also reflects the wage-setting wedge: <i>w<sup>H</sup> = mc<sup>w</sup> w<sup>F</sup></i>. Group wages additionally reflect relative task exposure. After-tax earnings depend on hours, taxes and union-income distributions as well.</p>
+    </section>
+
+    <section class="intuition-section" aria-labelledby="technology-title">
+      <h2 id="technology-title">What the technology levers do</h2>
+      <div class="lever-grid">
+        <article class="lever-card"><h3>Task efficiency Ω</h3><ul><li><strong>Higher Ω raises productivity</strong> for the same tasks replaced. It strengthens the positive efficiency term and helps wages recover.</li><li>Ω = 1 still replaces workers’ tasks; it removes the direct efficiency advantage. Higher Ω need not make wages rise immediately.</li></ul></article>
+        <article class="lever-card"><h3>Replacement across groups</h3><ul><li><strong>More exposure puts greater direct pressure on that group’s wage.</strong> Total task replacement stays fixed; its distribution changes.</li><li>“100% low-earner concentration” selects the saved concentrated profile. Other groups still lose tasks. Prices and the risk of moving between earnings states transmit effects across groups.</li></ul></article>
+        <article class="lever-card wide"><h3>Different efficiencies across groups</h3><ul><li><strong>Efficiencies combine into a geometric mean</strong>, weighted by the newly automated tasks. Moving replacement toward a group also gives its efficiency more weight.</li><li>With replacement and effective Ω held fixed, redistributing efficiencies leaves the displayed results unchanged. This extension works through aggregate productivity; it does not add a separate group-specific productivity response.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="intuition-section" aria-labelledby="policy-title">
+      <h2 id="policy-title">What the policy levers do</h2>
+      <div class="lever-grid">
+        <article class="lever-card"><h3>The machine-use tax</h3><ul><li><strong>Taxes machine services and raises revenue.</strong> It applies to all installed machines. The amount of task replacement remains fixed.</li><li>It changes investment, utilization, employment and markups. In the saved experiments, it reduces ten-year output and wages relative to untaxed automation; transfers can still improve household welfare.</li></ul></article>
+        <article class="lever-card"><h3>Cash versus capital grants</h3><ul><li><strong>Cash is available immediately</strong> for consumption, debt repayment or saving.</li><li><strong>Capital grants buy assets at the current price.</strong> They pay dividends from the next quarter and are subject to the model’s trading friction. They give households capital exposure with less immediate spending flexibility.</li></ul></article>
+        <article class="lever-card wide"><h3>Using the revenue</h3><ul class="revenue-list"><li><strong>Cash transfers:</strong> equal payments to every household, including entrepreneurs.</li><li><strong>Capital grants:</strong> equal-value grants to every household; purchases also affect equilibrium prices.</li><li><strong>Mix:</strong> split the same revenue between cash and capital grants. The best split can differ across households.</li><li><strong>Government purchases:</strong> increase public spending. These welfare calculations do not value the public services it provides.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="intuition-section" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">What changes the comparison</h2>
+      <div class="lever-grid">
+        <article class="lever-card"><h3>United States or euro area</h3><ul><li><strong>Selects a different calibrated economy:</strong> portfolios, trading opportunities, earnings risk, taxes and borrowing conditions all matter.</li><li>Households that own capital when the news arrives receive the initial revaluation. Those buying later pay the new price.</li></ul></article>
+        <article class="lever-card"><h3>What households vote against</h3><ul><li><strong>Sets the reference for welfare and votes.</strong> Wages, output and asset returns remain relative to no automation.</li><li>When comparing two policy packages at the same technology, the technology contribution cancels in this first-order model. Efficiency and replacement still matter when the comparison is with no automation.</li></ul></article>
+      </div>
+    </section>
+
+    <div class="intuition-takeaway"><p><strong>A wage loss need not be a lifetime welfare loss.</strong> Asset income, price changes, saving opportunities and transfers all matter. Median welfare shows what happens to the household at the middle of the welfare distribution within each earnings group. Large gains for capital owners can raise mean welfare even when most of that group loses.</p><a class="return-to-model" href="index.html" data-experiment-link="index.html">Explore the levers →</a></div>
+
+    <details class="method" id="intuition-method"><summary>About this approximation</summary><div class="method-content"><p>The wage equation follows from task production and firms’ demand for labor, linearized around the initial equilibrium. It holds fixed the initial country calibration. The machine tax affects the terms through equilibrium responses; there is no separate direct “minus tax” term in this wage identity.</p><p>The explorer combines saved first-order responses for a ten-percentage-point automation shock. Different group efficiencies enter through the displaced-task-weighted geometric mean. Household welfare and support also use the selected policy and comparator. Moving the levers does not solve a new equilibrium.</p><p>This page explains the mechanisms in <em>Who Owns Growth? Portfolios, Welfare, and Political Support for AI</em>, using the same model and definitions as the explorer. Your selected experiment is preserved when you return to the explorer.</p></div></details>
+    <footer><span>Coauthor preview · Saved results dated 1 December 2026</span></footer>
+  </main>
+  <script src="navigation.js?v=20261202-intuition"></script>
+  <script src="intuition.js?v=20261202-intuition"></script>
+</body>
+</html>

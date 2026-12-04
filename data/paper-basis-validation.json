@@ -1,0 +1,140 @@
+{
+  "sourceMetadataSha256": {
+    "paper": "e619d5bf57e545af131e5026b7ccb2779bd45a0a56a9fa2f87e512b994c98154",
+    "joint": "25b5427a9141cda19da9a39c8df437475e891962fc6ba33285c441a9bc690d59"
+  },
+  "exporterSha256": "83c04f23e67c826a7f0f212c4690e9c25e2e643ce9968e55261a3dd19079babe",
+  "calibration": "2026-11-30",
+  "quarterCount": 121,
+  "countries": {
+    "us": {
+      "identicalHouseholdGrid": true,
+      "maxStateWeightDifference": 3.469446951953614e-18,
+      "sumAbsoluteWeightDifferences": 4.44682075230578e-16,
+      "nodes": {
+        "uniform_100": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            0
+          ],
+          "ceSha256": "8b1f7cf9841aa941f3aa643e3e9d7a13e21a7e23b3f92019a17c7f3484b8bfb1",
+          "macroSha256": "0320976695ba3b649e2d9dd097e2c5adcf859ad9eeed3c6dcae88ffd3e1f8f0a"
+        },
+        "uniform_130": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            1
+          ],
+          "ceSha256": "8c3c2dec92eae704787360b50dc5e9055b4a82cfa584ea37ebc9ddd7500f197d",
+          "macroSha256": "0efe168f3d54db6e79d93f7c3e2db63a22a9de94eb736021f79c6a377bb63f39"
+        },
+        "uniform_200": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            2
+          ],
+          "ceSha256": "9153563c5393d0376c576ec51f12c82409553811e1ca56f32fc2d96c219b7c2c",
+          "macroSha256": "2e49820e8ca2db36e9ccd009f5c6ad5a4662275a4a4c5802691516a2b92c74f6"
+        },
+        "cash_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "cash"
+          ],
+          "ceSha256": "6a0b39248b1429bffce56bd31d5a579db80c4516f41252086170541025f56836",
+          "macroSha256": "fc38bd6e816997d3e75e123f3d9974b95f1b8029a34517a7153c22824d5a608f"
+        },
+        "equity_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "equity"
+          ],
+          "ceSha256": "3f0c99dccd7b7df0f446e29e92f6b0c7d9f6ceba1ab7becb1b0970af8f1c36e1",
+          "macroSha256": "c79aaa70609d854f19841e22a5383c56ef3e457012b9b53a6e71513fd3131616"
+        },
+        "public_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "public"
+          ],
+          "ceSha256": "8a1577270dd4caa690ae85ff3edf362f00376e53b7b3c9cb044889e676978426",
+          "macroSha256": "75f216d8eeddce7f0c72b2010b5e0bae95738cde24435bc530f1c1a508e89ff4"
+        }
+      }
+    },
+    "ea": {
+      "identicalHouseholdGrid": true,
+      "maxStateWeightDifference": 0.0,
+      "sumAbsoluteWeightDifferences": 0.0,
+      "nodes": {
+        "uniform_100": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            0
+          ],
+          "ceSha256": "78873118daa2b23f6c6e1f1af690617900fd9618c59a9bb7056a16e2d3cec762",
+          "macroSha256": "9330c715200c4ad68a73e86bc472e020f209d96827493492d9ca2c940a24933d"
+        },
+        "uniform_130": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            1
+          ],
+          "ceSha256": "3ec963f8425df220618e00327ee80711b3b3e6a852c5f422b250829dc951b3ac",
+          "macroSha256": "a958334af4cebf98ad6703c59164449213f9fa0705f3204b4a01ed38b023fd5d"
+        },
+        "uniform_200": {
+          "referenceNode": [
+            "scenarios",
+            "uniform",
+            "nodes",
+            2
+          ],
+          "ceSha256": "e7aff11f85e350c435895e92cdb8a8d9659a418afb5b4e62226ea0d3219ba769",
+          "macroSha256": "541026f0df5c27bc09422b21e4311c420be82032cece477421701261661504cb"
+        },
+        "cash_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "cash"
+          ],
+          "ceSha256": "6be30e3554f39eab118ca4058054473430f0246f2e0315cb32d8120677f91fd6",
+          "macroSha256": "d131127c68d8c15042984f925afe9360a50ae68701b3ae5e19571d4da38c0d69"
+        },
+        "equity_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "equity"
+          ],
+          "ceSha256": "57c1ad34d30c028382e3df29456b914e02048d0f16580befef00f3eefa55fedf",
+          "macroSha256": "071ead64ce299730799288b9dee0f30f1226b41c5bd181dee93939261f5a2da3"
+        },
+        "public_10": {
+          "referenceNode": [
+            "policy",
+            "uses",
+            "public"
+          ],
+          "ceSha256": "e8ae30cca3ad9696ccca6b3c51028e3552c326a7d601a1257360df720ce74a1a",
+          "macroSha256": "7ef624b549f5ecf3ea41c6e003fb675720907f05cc95bd2e5b5c4e9088922852"
+        }
+      }
+    }
+  },
+  "combinedArraySha256": "e0a0e8fcc7e8ce02b925cc5ab5275bed6e9fcdb0966599a275484c89ce397377"
+}

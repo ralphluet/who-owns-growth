@@ -1,0 +1,169 @@
+{
+  "modelFamily": "paper_uniform_group_wage_profiles",
+  "inputsSha256": {
+    "metadata.json": "b34f655893f86c2d466dbe777e6dd194493c29e740b8a5db27e5f36258305464",
+    "metadata.js": "2ef73864e8f24e75ec887ee637421a1d02707c8dea95485098b8d1016bca4637",
+    "loader.js": "8e42a39892380ca982fcb51d7f6d630c9900eff9796bc21c45135e40aa3f791a",
+    "runtime.js": "1b1daa366a6425fcb38e58d09650ae9abf141148d0dfaf75c24a80d440a4836b",
+    "summary.js": "d6393f2e728c13c110905ec07f1fc0a5578adad0951eedc153be2f94a88309bb"
+  },
+  "assetSha256": {
+    "us-common.bin.gz": "9386b997ac4c0a7a060ce559c8e1e0fea39eec9fe9c01424240506415172b3ce",
+    "us-technology.bin.gz": "e116df069597f1473c8af8b06d03052134869d04706a3849c56543d55285b159",
+    "us-policy.bin.gz": "7da12124d732780518e30f1bb859dc205dcecc5e1371d07475efb99ec6cef237",
+    "ea-common.bin.gz": "ecfbcaec366910971234a47b823303c564e0e0991daa335249d9dfd2c900a85e",
+    "ea-technology.bin.gz": "4766997fea31efd2a5d37d4124b11e482db3afee01b1b7fe764c2694b94726f6",
+    "ea-policy.bin.gz": "9c68f036de9df60905d5b28c57d7a1af8f49296af3ba3d335903bbeed5637315",
+    "us-paper.bin.gz": "1bcae64733878afa4e989aca24af5f43ccdf4ec5f00ee092ef0ed57cf0c7e111",
+    "ea-paper.bin.gz": "446d4446707c52be469e40fe41a0f8938dcb873cd8510a669393710c550efaa8"
+  },
+  "scriptSha256": "f43b4e9aa2097c105ba9b2c3d8dd8ce3c7a220143a6209b7b99f63ead4a7475f",
+  "countries": {
+    "us": {
+      "states": 140000,
+      "series": 11,
+      "quarters": 121,
+      "benchmark": {
+        "support": 38.72687748930822,
+        "tenYearOutput": 10.748617547861869,
+        "medianCE": -0.4740709043408863,
+        "meanCE": 1.5096019999178807
+      },
+      "supportByProfile": {
+        "uniform": 38.72687748930822,
+        "low": 25.088434959322836,
+        "middle": 42.92818954822238,
+        "high": 94.07771372467195
+      },
+      "policyColumns": [
+        "tenYearOutput",
+        "outputGainForgonePercent",
+        "medianCE",
+        "supportVsNoAutomation",
+        "supportVsUntaxed"
+      ],
+      "policies": {
+        "cash_5": [
+          9.22786750117268,
+          14.148331540475164,
+          0.9205048788578206,
+          99.95159210349958,
+          90.86291942715609
+        ],
+        "cash_10": [
+          7.707117454483492,
+          28.29666308095032,
+          2.4558563061778576,
+          100,
+          90.86291942715609
+        ],
+        "equity_5": [
+          9.516617549124403,
+          11.461939112184128,
+          0.28125520691338235,
+          63.46421984474693,
+          85.28611285018528
+        ],
+        "equity_10": [
+          8.284617550386937,
+          22.923878224368256,
+          1.0394997819222331,
+          97.82449430164252,
+          85.28611285018528
+        ],
+        "public_5": [
+          9.284954029644101,
+          13.61722576601418,
+          -1.5696211615697266,
+          21.104799748470235,
+          0
+        ],
+        "public_10": [
+          7.821290511426334,
+          27.23445153202836,
+          -2.66044390733512,
+          12.978054687643297,
+          0
+        ]
+      },
+      "cashVsEquity": 100,
+      "minimumUntaxedOutput": 9.169706092499219,
+      "savedEndpointMaxError": 0,
+      "mixedCEError": 1.4210854715202004e-14,
+      "mixedMacroError": 1.4210854715202004e-14
+    },
+    "ea": {
+      "states": 140000,
+      "series": 11,
+      "quarters": 121,
+      "benchmark": {
+        "support": 32.02396034634676,
+        "tenYearOutput": 9.891143035764253,
+        "medianCE": -1.1718464370348647,
+        "meanCE": 2.272646371590719
+      },
+      "supportByProfile": {
+        "uniform": 32.02396034634676,
+        "low": 25.480523953351504,
+        "middle": 34.00241819031452,
+        "high": 72.20707667658698
+      },
+      "policyColumns": [
+        "tenYearOutput",
+        "outputGainForgonePercent",
+        "medianCE",
+        "supportVsNoAutomation",
+        "supportVsUntaxed"
+      ],
+      "policies": {
+        "cash_5": [
+          8.533585198726936,
+          13.724984383793455,
+          0.4670381475893347,
+          77.40181476794174,
+          84.52421013084961
+        ],
+        "cash_10": [
+          7.176027361689617,
+          27.449968767586917,
+          2.096330184539084,
+          100,
+          84.52421013084961
+        ],
+        "equity_5": [
+          9.176516535913493,
+          7.224913210402725,
+          -0.285714962746819,
+          41.89007561006222,
+          76.8539808080065
+        ],
+        "equity_10": [
+          8.46189003606273,
+          14.44982642080547,
+          0.5452481380458862,
+          67.86651981200701,
+          76.8539808080065
+        ],
+        "public_5": [
+          8.55430541019295,
+          13.51550190647922,
+          -2.161567656669765,
+          25.724297670565104,
+          0
+        ],
+        "public_10": [
+          7.217467784621647,
+          27.03100381295842,
+          -3.159832785317262,
+          21.63044539734673,
+          0
+        ]
+      },
+      "cashVsEquity": 95.30509365452559,
+      "minimumUntaxedOutput": 8.44180155981998,
+      "savedEndpointMaxError": 0,
+      "mixedCEError": 1.4210854715202004e-14,
+      "mixedMacroError": 2.1316282072803006e-14
+    }
+  }
+}

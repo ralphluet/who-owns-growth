@@ -1,10 +1,15 @@
 {
-  "validationPassed": true,
-  "publicationReady": true,
-  "stagingOnly": false,
-  "reviewRequired": false,
-  "validatedAtUTC": "2026-12-01T20:44:59.343755+00:00",
-  "validationSha256": "43d588f99fd8428e83fae58ac40cacba3c7180f45f81c7a03c5aedd9098b0e00",
-  "publicationReviewSha256": "da0cdfe341ef205acaff00ad6edd206429b4f953f399561491b36117f2d0023b",
-  "publishedBaselineDifferenceReviewed": true
+  "modelFamily": "paper_uniform_group_wage_profiles",
+  "sourceMetadataSha256": {
+    "paper": "e619d5bf57e545af131e5026b7ccb2779bd45a0a56a9fa2f87e512b994c98154",
+    "joint": "25b5427a9141cda19da9a39c8df437475e891962fc6ba33285c441a9bc690d59"
+  },
+  "packagingValidation": "data/paper-basis-validation.json",
+  "packagingValidationSha256": "786bd2e3350c6e52f784ef70b364df092e030a05d66340874dda5eab735619b0",
+  "interiorValidation": "Mixed single-union and group-wage profiles interpolate saved responses; independent mixed-profile equilibria are unavailable.",
+  "packagingValidationPassed": true,
+  "benchmarkValidation": "data/benchmark-validation.json",
+  "benchmarkValidationSha256": "bc663f33150adad2d53056498edb90c2d6b8ab03bb3a0638ef3cbb803f13aa26",
+  "verificationScript": "scripts/verify-model-basis.cjs",
+  "verificationScriptSha256": "f43b4e9aa2097c105ba9b2c3d8dd8ce3c7a220143a6209b7b99f63ead4a7475f"
 }

@@ -127,24 +127,25 @@
       note='Wage rates by earnings state at year ten, weighted by fixed worker memberships. Log % relative to no automation. These are not earnings paths of initial cohorts.';
     }else if(outcome==='returns'){
       vals=keys.map(k=>current.cumulativeAssetIncome.groups[k]);
-      title='Extra asset income over ten years';
-      note='Bars show extra capital payouts and realized liquid returns over ten years relative to no automation, as a percentage of each group’s initial net wealth.';
+      title='Ten-year extra asset income as a percentage of each earnings group’s initial net wealth';
+      note='Extra income sums ten years of additional capital payouts and liquid returns relative to no automation. Measured on pre-automation asset holdings (excluding cash transfers and capital grants).';
     }else{
       const medians=earningsMedians();
       vals=keys.map(k=>medians[k]);
       title='Median lifetime welfare by initial earnings group';
       note=`Population-weighted median welfare in % of permanent consumption, within each initial worker earnings group. Relative to ${comparatorNames[state.comparator]}. Half the group has welfare at or below its median.`;
     }
-    const w=Math.max(300,$('group-chart').clientWidth),labels=w<370?['Low','Middle','High']:['Low earners','Middle earners','High earners'],h=266,L=43,R=9,T=28,B=48;
+    const unit = outcome === 'returns' ? '%' : '';
+    const w=Math.max(300,$('group-chart').clientWidth),labels=w<370?['Low','Middle','High']:['Low earners','Middle earners','High earners'],h=266,L=outcome==='returns'?62:43,R=9,T=28,B=48;
     let min=Math.min(0,...vals),max=Math.max(0,...vals);const pad=(max-min||1)*.2;min-=pad;max+=pad;
     const y=v=>T+(max-v)/(max-min)*(h-T-B);const zero=y(0);
     let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>`;
-    for(let i=0;i<4;i++){const v=min+(max-min)*i/3;s+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf1"/><text x="${L-10}" y="${y(v)+5}" text-anchor="end">${v.toFixed(1)}</text>`;}
+    for(let i=0;i<4;i++){const v=min+(max-min)*i/3;s+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf1"/><text x="${L-10}" y="${y(v)+5}" text-anchor="end">${v.toFixed(1)}${unit}</text>`;}
     s+=`<line x1="${L}" x2="${w-R}" y1="${zero}" y2="${zero}" stroke="#9fb3c1"/>`;
-    vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
+    vals.forEach((v,i)=>{const x=L+(i+.5)*(w-L-R)/3,yy=y(v);s+=`<rect x="${x-25}" y="${Math.min(zero,yy)}" width="50" height="${Math.max(1,Math.abs(yy-zero))}" rx="2" fill="${v<0?'#b56230':'#007b80'}"/><text x="${x}" y="${v>=0?yy-9:yy+19}" text-anchor="middle" style="fill:#172e42">${v>0?'+':''}${v.toFixed(2)}${unit}</text><text x="${x}" y="${h-16}" text-anchor="middle" style="font-size:13px">${labels[i]}</text>`;});
     $('group-chart').innerHTML=s+'</svg>';
     $('group-chart').setAttribute('aria-label',title);
-    $('group-subtitle').textContent=outcome==='returns'?'Measured on pre-automation asset holdings (excluding cash transfers and capital grants).':outcome==='wages'?'Wage change at year ten (log %)':'Lifetime welfare (% of permanent consumption)';
+    $('group-subtitle').textContent=outcome==='returns'?'Ten-year extra asset income (% of each group’s initial net wealth)':outcome==='wages'?'Wage change at year ten (log %)':'Lifetime welfare (% of permanent consumption)';
     $('group-note').textContent=note;
   }
   function assetGainsChart(){

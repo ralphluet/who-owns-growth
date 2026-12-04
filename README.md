@@ -46,11 +46,11 @@ The charts use the Figure 4 definitions and presentation. The default welfare ax
 
 ## Earnings-group outcomes
 
-The group selector shows wages at year ten, extra asset income over the first ten years, and median lifetime welfare (the default). Worker groups use fixed fractional initial earnings-tercile memberships and exclude entrepreneurs.
+The group selector shows wages at year ten and median lifetime welfare (the default). Worker groups use fixed fractional initial earnings-tercile memberships and exclude entrepreneurs.
 
 Medians use the combined individual welfare values and the first value reaching half the group’s population mass. They are never interpolated from saved medians. All welfare statistics use the selected ballot comparator.
 
-Extra asset income sums additional maintained-capital payouts and credited realized liquid returns on fixed initial holdings, over the first forty quarters including announcement. It is divided by the group's initial total wealth: productive-capital value plus liquid assets, net of debt (`q_ss*k + b`). Thus 100% means ten years of additional asset income equal initial wealth. This is the ratio of group total extra payouts to group total initial wealth, not a population-weighted mean of household percentage ratios. It excludes later saving, trading, direct transfers and terminal productive-capital revaluation. Liquid returns include the announcement profit-claim revaluation credited to that portfolio. Each selected policy contributes its own equilibrium price response. Like wages, this measure stays relative to no automation regardless of the welfare comparator. Actual income from evolving initial-cohort portfolios would require a separate household-policy and forward-distribution replay; this chart does not claim that result.
+The downloadable result also reports each earnings group’s ten-year extra asset income as a percentage of its initial net wealth. This sums additional capital payouts and realized liquid returns on fixed initial holdings relative to no automation. It excludes direct transfers and terminal productive-capital revaluation.
 
 These statistics use validated saved household results and transition paths; no new model solve is required.
 

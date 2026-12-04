@@ -1,12 +1,12 @@
 # Who Owns Growth? Interactive model
 
-Coauthor preview for **Who Owns Growth? Portfolios, Welfare, and Political Support for AI**, by Luigi-Maria Briglia, Ralph Luetticke and Lukasz Rachel.
+Interactive companion to **Who Owns Growth? Household Portfolios and Political Support for AI**, by Luigi-Maria Briglia, Ralph Luetticke and Lukasz Rachel.
 
-The explorer combines saved first-order model responses for the United States and euro area. Machine efficiency, replacement across earnings groups, machine-use taxes and the use of tax revenues can all vary together. Moving the controls requires no model solve or server computation.
+The explorer shows how machine efficiency, the distribution of task displacement and machine-use tax policy affect households in the United States and euro area. Changes to the controls use precomputed first-order responses.
 
 ## Preview
 
-GitHub Pages serves the static `site/` directory. The preview is not access-controlled; anyone with its URL can view and download its contents. Search engines are asked not to index it. No manuscript PDF is included, and the preview is not linked from the authors' homepages.
+GitHub Pages serves the static `site/` directory. The preview is not access-controlled; anyone with its URL can view and download its contents. Search engines are asked not to index it. The paper linked in the navigation is included in the release.
 
 For a local preview:
 
@@ -22,24 +22,21 @@ Open `http://127.0.0.1:8000`. HTTP or HTTPS is required to fetch and verify the 
 
 ## Combined controls
 
-The November 30, 2026 calibration is fixed. Each economy has 140,000 household states. A common model with thirteen worker wage groups supplies all technology and policy responses.
+Each country uses its calibrated stationary distribution of 140,000 household states. The uniform-displacement experiment uses the paper’s single-union responses. Low-, middle- and high-earner displacement use its group-wage responses.
 
-- Efficiency spans Ω = 1.00–2.00, interpolating in log Ω between the saved uniform-displacement nodes 1.00, 1.30 and 2.00.
-- Replacement sliders allocate up to 100% across the saved low-, middle- and high-earner displacement directions. The remaining weight is uniform replacement. Increasing a slider beyond the available weight reduces the others proportionally. Every replacement mixture supports the full efficiency range.
-- Initial machine-use tax rates span 0–10%. Revenues finance equal cash transfers, equal-value capital grants, government purchases, or a cash/grant mixture. Each use has its own equilibrium response in the common model.
-- Different task efficiencies across earnings groups are an aggregation extension under Cobb–Douglas task pools, pooled machine services and exogenous displacement. They enter through a displaced-task-weighted geometric mean; they are not independently solved multidimensional efficiency scenarios.
+- The economy-wide machine efficiency spans Ω = 1.20–2.00. The browser interpolates in log Ω.
+- A replacement preset selects one of the four displacement profiles. A custom mix assigns shares to the three concentrated profiles and the balance to uniform replacement.
+- The initial machine-use tax is 0%, 5% or 10%. Positive rates finance cash, capital grants, a mixture of the two, or government purchases. At zero tax the reference is no automation and revenue allocation is disabled.
+- Welfare is in percent of permanent consumption relative to the selected ballot alternative. The landing metrics include the population-weighted median and mean individual welfare across all households, including entrepreneurs.
+- Output and wages are log percentages relative to no automation. The dashed path is untaxed automation at the same technology settings. Output cost is the fraction of that untaxed **ten-year output gain** forgone.
 
-The browser combines welfare at the household-state level before classifying strictly positive gains and aggregating population weights. Votes and medians are not interpolated directly. Every automation alternative in a policy ballot uses the same selected efficiency and replacement settings. At zero tax, all revenue uses coincide with untaxed automation. Identical alternatives produce complete indifference and zero strict support.
+## How the response archives are combined
 
-Output and wages are log percentages relative to no automation. Welfare is in percent of permanent consumption relative to the chosen ballot alternative. The dashed macro path is untaxed automation at the same technology settings. Policy output cost is the fraction of that untaxed **ten-year output gain** forgone. When the untaxed gain is nonpositive, the display reports the output difference in log percentage points instead. Government purchases do not enter household utility in these welfare calculations.
+The single-union and group-wage archives use the same calibration and state grid. Their numerical linearizations select slightly different bases for the household value functions. The previous all-group-wage explorer therefore gave 39.17% US support even for uniform displacement. The single-union uniform response used in the paper gives 38.73%.
 
-## Numerical interpretation and validation
+For each side of a ballot the explorer evaluates the uniform and concentrated cases with their respective technology and fiscal responses. It weights their **paths and state-level welfare changes** by displacement shares. The same weights apply to both sides of the ballot. Custom mixes between numerical representations are interpolation. Household support is counted *after* comparing each state’s welfare. The displayed medians, vote shares and output costs are calculated from the resulting values. Only eligible comparisons are offered in the interface.
 
-The explorer uses first-order equilibrium responses and finite-step household welfare evaluations. It is not a nonlinear transition solver. The saved response basis has nine nodes per economy and three independently replayed combined validation cases per economy: low-earner displacement with Ω = 1 and cash transfers; high-earner displacement with Ω = 2 and capital grants; and a replacement mixture with Ω = 1.45, a 5% tax and mixed transfers.
-
-Validation binds native source, path and household-output hashes. It checks dated equilibrium equations, unchanged automation and earnings-risk paths, transfer funding, household population weights, welfare normalization, and both percentile charts. Practical holdout tolerances are 0.01 percentage points for population-weighted individual and mean welfare errors and 0.1 percentage points for support differences and the population with a changed vote. Strict affine finite-step equality is reported separately and is not claimed. Existing distribution/grid qualifications from the native solution remain recorded.
-
-The common group-wage representation is compared with the earlier explorer in the validation record. That comparison remains separate from the internal joint-model and interpolation checks. At the default US benchmark, support is 39.172796% compared with 38.726877% previously; ten-year output is 10.77574 versus 10.74862 log percent. The economic calibration is unchanged. Adding the wage directions changes the retained value-function basis, and the US shared-operator difference matches the patterns generated by two interpolation-knot derivative jumps. The earlier-explorer alignment failures remain recorded. The explicit publication review accepts this common numerical representation for the coauthor explorer; it does not claim exact reproduction, mesh convergence, or replacement of the paper's accepted results.
+Tables 3, 5, D.3 and D.6 in the bundled paper give independent checks on the endpoints. Uniform US ten-year output is 10.74861755 log percent. The explorer displays 10.75%; Table 3 rounds first to two decimals and then to one decimal, reporting 10.8%.
 
 ## Distribution charts
 
@@ -59,9 +56,9 @@ These statistics use validated saved household results and transition paths; no 
 
 ## Where asset gains go
 
-A separate chart ranks all households by initial total net wealth and shows each population decile’s share of cumulative extra asset payouts and valuation gains. It also reports the top 10% and top 1% shares. This uses all households, including entrepreneurs, and proportional splitting of equal-wealth boundary atoms. It is an initial-portfolio exposure calculation relative to no automation: maintained-capital payouts plus credited liquid returns over the first forty quarters, plus terminal productive-capital revaluation. The announcement capital-price jump is not added a second time; liquid returns already include the announcement profit-claim revaluation.
+A separate chart ranks all households by initial total net wealth and shows each population decile’s share of cumulative extra asset payouts and valuation gains. It also reports the top decile’s share. This uses all households, including entrepreneurs, and proportional splitting of equal-wealth boundary atoms. It is an initial-portfolio exposure calculation relative to no automation: maintained-capital payouts plus credited liquid returns over the first forty quarters, plus terminal productive-capital revaluation. The announcement capital-price jump is not added a second time; liquid returns already include the announcement profit-claim revaluation.
 
-Shares preserve negative contributions and sum to 100%. When aggregate extra gains are nonpositive or numerically negligible, the chart instead reports each decile’s contribution relative to aggregate initial wealth. Initial ranks and holdings stay fixed; subsequent saving/trading and direct policy transfers are excluded. At the baseline, the top wealth decile receives about 85.08% of gains in the US and 73.86% in the euro area; top-percentile shares are 28.79% and 17.29%.
+Shares preserve negative contributions and sum to 100%. When aggregate extra gains are nonpositive or numerically negligible, the chart instead reports each decile’s contribution relative to aggregate initial wealth. Initial ranks and holdings stay fixed; subsequent saving/trading and direct policy transfers are excluded.
 
 ## Data and deployment
 

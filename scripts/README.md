@@ -1,30 +1,41 @@
-# Saved-data packaging
+# Rebuilding the response archive
 
-The current site combines technology and policy responses from the same model representation. Its data were exported offline by `joint_policy_explorer_20261201/scripts/export_joint_explorer.py` after completing the native-path and household validation. The exporter is part of the research workstream, which requires the model archives; this browser repository is not the full replication package.
+Run the following command from the repository root. It requires the two archived data directories from the research project.
 
-Each economy has three lossless gzip-compressed, byte-shuffled Float64 assets: shared population weights and the uniform Ω = 1.30 welfare vector; the other efficiency/replacement vectors; and the three policy vectors. Every source vector occurs once. `site/data/packaging.json` records the source hashes, sizes and exact Float64 round-trip checks. Metadata contains the smaller aggregate paths and logical archive provenance. These household-state arrays are model outputs, not survey microdata.
-
-The export requires completed numerical validation for both economies and unchanged input/output hashes. Differences from the earlier explorer remain reported separately. An explicit, hash-bound publication review is required to resolve any material difference in benchmark compatibility; it cannot waive a failed numerical or interpolation check. The release metadata records this decision and its evidence.
-
-`build-data.cjs` is retained for the earlier portable explorer. It cannot replace a joint-model export and refuses to overwrite joint-model data.
-
-## Browser loading
-
-Load scripts in this order:
-
-```html
-<script src="data/metadata.js?v=20261201-joint"></script>
-<script src="data/loader.js?v=20261201-joint"></script>
-<script src="data/runtime.js?v=20261201-joint"></script>
+```sh
+python3 scripts/export-paper-basis.py \
+  --paper-data /path/to/joint_policy_explorer_20261201/reference-site/data \
+  --joint-data /path/to/joint_policy_explorer_20261201/candidate-site/data \
+  --site site
 ```
 
-The loader sets `EXPLORER_READY` to the country selected by a valid `#experiment=` URL fragment, defaulting to the United States. Await `ExplorerLoader.ensure(country, 'joint')` before evaluation. It loads all three assets for the selected economy, then resolves to the same mutable `EXPLORER_DATA` object. Loaded data are retained, concurrent requests share promises, and failed downloads can be retried without fetching successful assets again.
+The paper archive supplies six uniform-displacement experiments per economy. Three vary efficiency without a tax. Three apply a 10% tax with cash transfers, capital grants, or government purchases at Ω = 1.30. The group-wage archive supplies the concentrated displacement experiments, its own efficiency and policy responses, and the shared household weights. Each experiment includes a lifetime consumption-equivalent change for every initial household state and eleven quarterly paths. The exporter checks both source manifests, their household grids, population weights and payload hashes before writing the browser assets. The two sources agree on the stationary distribution to floating-point precision.
 
-`ExplorerLoader.isReady(country, 'joint')` permits immediate renders from cache. `ExplorerLoader.status()` reports loading, loaded, pending and failed assets. The browser event `explorer-data-status` carries the same status. A late country download must not replace a more recently requested selection.
+After exporting, run the benchmark checks and bind their receipt to these exact inputs. Pass the same data and site paths on the second export if using alternate locations.
 
-The loader resolves asset URLs relative to its own script, supporting repository subpaths. Content-hash query parameters prevent stale asset-cache collisions. Both downloaded gzip and decoded Float64 SHA-256 hashes are verified before data are exposed. HTTPS or localhost is required for Web Crypto. No solver, analytics, API key, account or backend is needed.
+```sh
+node scripts/verify-model-basis.cjs --write-receipt
+python3 scripts/export-paper-basis.py --bind-benchmarks
+```
 
-The combined numerical API is:
+Each economy loads four losslessly compressed Float64 files. The fourth adds the paper’s uniform responses to the three group-wage files. The combined manifest records the byte offsets, lengths and hashes. The packaging record and `paper-basis-validation.json` identify the source archives and the exact arrays used. The historic validation and publication-review files describe the original group-wage data. Intermediate mixes weight complete responses from the two archives.
+
+## Fixed-portfolio charts
+
+From the research project root, run these exporters and checks:
+
+```sh
+python3 workstreams/explorer_asset_gains_distribution_20261202/scripts/export_asset_gains.py
+python3 workstreams/explorer_group_outcomes_20261201/scripts/returns_export.py
+node workstreams/explorer_asset_gains_distribution_20261202/scripts/test_asset_gains.cjs
+node workstreams/explorer_group_outcomes_20261201/scripts/returns_test.cjs
+```
+
+The exporters require NumPy, pandas, h5py and the saved native model paths. They use maintained-capital payouts, realized liquid returns with the initial borrower wedge, and the installed-capital price from each displacement model. The paper’s price paths are checked against the saved path hashes in `workstreams/linear_irfs_20261201/Who_Owns_Growth_Row4_20261130/linear/reference/sources.json`. The group-wage paths and initial holdings are identified in `workstreams/joint_policy_explorer_20261201/run/{country}/manifest.json`. Both charts use the same response weights as the welfare and macro calculations.
+
+## Browser loading and evaluation
+
+Load `site/data/metadata.js`, `loader.js` and `runtime.js` in that order. The loader selects the economy from the shared URL or defaults to the United States. Await `ExplorerLoader.ensure(country, 'joint')` before evaluation. The loader verifies downloaded and decoded hashes, caches completed requests and retries failed requests. The static site needs HTTPS or localhost for Web Crypto.
 
 ```js
 ExplorerModel.evaluateJoint(
@@ -33,4 +44,6 @@ ExplorerModel.evaluateJoint(
 )
 ```
 
-The optional callback receives each state's comparator-specific welfare and population weight for distribution charts. Results include candidate, untaxed-same-technology and ballot-comparator macro paths. An undefined output-cost fraction is returned as `null`, never infinity.
+The callback receives the state index, welfare change relative to the selected comparator, and stationary population weight. Results include candidate, untaxed and comparator macro paths. The UI computes weighted welfare medians and percentile curves from the same statewise ballot values. The ten-year output cost divides the output loss relative to untaxed automation by the untaxed output gain at the same technology settings.
+
+`build-data.cjs` serves the original portable explorer and refuses to replace joint-model data.

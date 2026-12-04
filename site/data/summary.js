@@ -1,4 +1,4 @@
-/* Population-weighted earnings-group summaries of the displayed household CE. */
+/* Population-weighted summaries of the displayed household CE. */
 (function (root) {
   'use strict';
   const keys = ['low', 'middle', 'high'], cache = new Map(), finite = Number.isFinite, floor = Math.floor;
@@ -12,18 +12,21 @@
     const saved = cache.get(key);
     if (saved && saved.weights === c.weights && saved.grid === c.grid && saved.n === c.n) return saved;
     const block = c.grid.nb * c.grid.nk;
-    const groups = keys.map((_, j) => {
-      const weights = new Float64Array(c.n), indices = [];
+    function medianGroup(weights) {
+      const indices = [];
       let mass = 0;
       for (let i = 0; i < c.n; i++) {
-        const w = c.weights[i] * c.grid.tercileMembership[floor(i / block)][j];
+        const w = weights[i];
         if (!finite(w) || w < 0) throw new RangeError('Population weights must be finite and nonnegative.');
-        if (w > 0) { weights[i] = w; indices.push(i); mass += w; }
+        if (w > 0) { indices.push(i); mass += w; }
       }
-      if (!(mass > 0) || !finite(mass)) throw new RangeError('Each earnings group needs positive population mass.');
+      if (!(mass > 0) || !finite(mass)) throw new RangeError('Each group needs positive population mass.');
       return {weights, indices: Uint32Array.from(indices), mass};
-    });
-    const result = {weights: c.weights, grid: c.grid, n: c.n, groups};
+    }
+    const groups = keys.map((_, j) => medianGroup(c.weights.map((w, i) =>
+      w * c.grid.tercileMembership[floor(i / block)][j]
+    )));
+    const result = {weights: c.weights, grid: c.grid, n: c.n, groups, population: medianGroup(c.weights)};
     cache.set(key, result);
     return result;
   }
@@ -89,14 +92,22 @@
     throw new Error('Could not locate the population-weighted median.');
   }
 
-  function earningsMedians(countryKey, ceValues) {
+  function checkedGroups(countryKey, ceValues) {
     const saved = groupsFor(countryKey);
     if (!ceValues || ceValues.length !== saved.n) throw new RangeError('One welfare value per household state is required.');
-    // Selection permutes reusable indices, never the input CE or model weights.
-    // The median is inf{x : weighted CDF(x) >= 0.5}; no interpolation, and
-    // no contribution from zero-weight states or the entrepreneur group.
-    return Object.fromEntries(keys.map((key, j) => [key, median(saved.groups[j], ceValues)]));
+    return saved;
   }
 
-  root.ExplorerSummaries = Object.freeze({earningsMedians});
+  // Selection permutes reusable indices, never the input CE or model weights.
+  // Take the first CE at which the weighted CDF reaches 0.5.
+  function earningsMedians(countryKey, ceValues) {
+    const {groups} = checkedGroups(countryKey, ceValues);
+    return Object.fromEntries(keys.map((key, j) => [key, median(groups[j], ceValues)]));
+  }
+
+  function populationMedian(countryKey, ceValues) {
+    return median(checkedGroups(countryKey, ceValues).population, ceValues);
+  }
+
+  root.ExplorerSummaries = Object.freeze({earningsMedians, populationMedian});
 })(globalThis);

@@ -29,6 +29,22 @@
   const pct = (x, signed = false, decimals = 2) => `${signed && x>0?'+':''}${x.toFixed(decimals)}%`;
   const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
   function replacementWeights(){return state.replacementHeterogeneous?state.replacementWeights:[0,0,0];}
+  const replacementGroups = ['low', 'middle', 'high'];
+  function replacementPreset() {
+    if (!state.replacementHeterogeneous) return 'uniform';
+    if (state.editingReplacementMix) return 'custom';
+    const group = state.replacementWeights.indexOf(1);
+    return group < 0 ? 'custom' : replacementGroups[group];
+  }
+  function selectReplacement(preset) {
+    state.editingReplacementMix = preset === 'custom';
+    state.replacementHeterogeneous = preset !== 'uniform';
+    if (!state.editingReplacementMix) {
+      state.replacementWeights = replacementGroups.map(group => Number(group === preset));
+    }
+    enforceBounds(true);
+    queue();
+  }
   function bounds(){return [1,2];}
   function isPackageComparison(){return state.comparator!=='no_automation';}
   function normalizeWeights(weights){const values=weights.map(v=>clamp(v,0,1)),sum=values.reduce((a,b)=>a+b,0);return sum>1?values.map(v=>v/sum):values;}
@@ -50,11 +66,14 @@
     $('revenue-use').value=state.revenueUse;$('cash-share-wrap').hidden=state.revenueUse!=='mix';
     $('cash-share').value=state.cashShare*100;$('cash-share-value').value=Math.round(state.cashShare*100)+'%';$('comparator').value=state.comparator;
     $('revenue-note').textContent=state.revenueUse==='public'?'Revenue finances government purchases. Household welfare here does not value public goods.':state.revenueUse==='cash'?'Every household receives an equal cash transfer each quarter.':state.revenueUse==='equity'?'Every household receives equal-value illiquid capital grants, bought at the prevailing price and subject to the trading friction.':`${Math.round(state.cashShare*100)}% of revenue pays equal cash transfers; the rest purchases equal-value illiquid capital grants.`;
-    $('fixed-assumptions').textContent='Fixed experiment: a ten-percentage-point automation shock and the November 30 country calibrations. Tax rates decay by a factor of 0.999 each quarter.';
     document.querySelector('.legend-base').textContent='Untaxed, same technology';
     const [lo,hi]=bounds();
     document.querySelectorAll('[data-country]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.country===state.country)));
-    $('replacement-heterogeneous').checked=state.replacementHeterogeneous;$('group-replacement').hidden=!state.replacementHeterogeneous;$('uniform-replacement').hidden=state.replacementHeterogeneous;
+    const preset = replacementPreset();
+    document.querySelectorAll('input[name="replacement-preset"]').forEach(input => {
+      input.checked = input.value === preset;
+    });
+    $('group-replacement').hidden = preset !== 'custom';
     ['low','middle','high'].forEach((key,i)=>{$('replacement-'+key).value=100*state.replacementWeights[i];$('replacement-'+key+'-value').value=(100*state.replacementWeights[i]).toFixed(0)+'%';});
     $('replacement-summary').textContent=Math.round(100*(1-state.replacementWeights.reduce((a,b)=>a+b,0)))+'% uniform replacement remains in the mix.';
     $('heterogeneous').checked=state.heterogeneous;$('heterogeneous').disabled=lo===hi;
@@ -62,7 +81,6 @@
     ['omega','omega-low','omega-middle','omega-high'].forEach((id,j)=>{const el=$(id);el.min=lo;el.max=hi;el.disabled=lo===hi;el.value=j?state.omegaGroups[j-1]:state.omega;$(id+'-value').value=Number(el.value).toFixed(3);});
     $('omega-min').textContent=lo.toFixed(2);$('omega-max').textContent=hi.toFixed(2);
     $('advantage').textContent=`${((state.omega-1)*100).toFixed(1)}% more task output per unit of expenditure.`;
-    $('range-note').textContent=`Available range: Ω = ${lo.toFixed(2)}–${hi.toFixed(2)} for every replacement mix. Results combine saved first-order responses.`;
     $('effective-omega').textContent=effectiveOmega().toFixed(3);
     if(state.heterogeneous)$('efficiency-weights').textContent=`Task weights: ${efficiencyWeights().map((w,j)=>['low','middle','high'][j]+' '+(w*100).toFixed(1)+'%').join(' · ')}.`;
     $('outcome').value=state.outcome;$('group-outcome').value=state.groupOutcome;
@@ -156,6 +174,11 @@
     if($(kind+'-distribution-readout').textContent!==label)$(kind+'-distribution-readout').textContent=label;
   }
   function distributionCharts(){
+    const measure = state.distributionOutcome === 'welfare'
+      ? 'Mean lifetime welfare relative to'
+      : 'Share of households better off over their lifetimes than under';
+    $('distribution-comparison').textContent = measure + ' ' + comparatorNames[state.comparator] + '.';
+    $('shared-technology-note').hidden = !isPackageComparison();
     const welfare=state.distributionOutcome==='welfare',key=welfare?'meanCE':'support';
     let min=welfare?-2:0,max=welfare?6:100;
     if(welfare&&state.distributionFullRange){
@@ -221,7 +244,8 @@
     benchmark={macro:current.untaxedMacro};
     const taxLabel=state.taxRate===0?'Untaxed':`${state.taxRate.toFixed(1)}% tax · ${policyNames[state.revenueUse]}`;
     $('scenario-label').textContent=`${data.countries[state.country].label} · ${replacementLabel()} · Ω ${effectiveOmega().toFixed(2)} · ${taxLabel}`;
-    $('result-type').textContent=state.heterogeneous?'Aggregation extension':'First-order combination';
+    $('result-type').hidden = !state.heterogeneous;
+    $('result-type').textContent = 'Aggregation extension';
     $('support').textContent=pct(current.support);$('vote-fill').style.width=current.support+'%';
     $('support-label').textContent=policy?'Households preferring this package':'Households that gain';
     $('majority').textContent=current.indifferent>99.999999?'All households are indifferent':policy?`Compared with ${comparatorNames[state.comparator]}`:current.support>50?'A majority gains over its lifetime':current.support===50?'Half of households gain over their lifetimes':'Fewer than half gain over their lifetimes';
@@ -258,6 +282,8 @@
       }else if(['low','middle','high'].includes(x.profile)){
         state.replacementHeterogeneous=true;state.replacementWeights[['low','middle','high'].indexOf(x.profile)]=Number.isFinite(x.strength)?clamp(x.strength,0,1):1;
       }
+      state.editingReplacementMix = state.replacementHeterogeneous &&
+        (x.editingReplacementMix === true || replacementPreset() === 'custom');
       if(Number.isFinite(x.omega))state.omega=clamp(x.omega,1,2);
       state.heterogeneous=x.heterogeneous===true;
       if(Array.isArray(x.omegaGroups)&&x.omegaGroups.length===3&&x.omegaGroups.every(Number.isFinite))state.omegaGroups=x.omegaGroups.map(v=>clamp(v,1,2));
@@ -289,7 +315,9 @@
     $('revenue-use').addEventListener('change',()=>{state.revenueUse=$('revenue-use').value;queue();});
     $('cash-share').addEventListener('input',()=>{state.cashShare=+$('cash-share').value/100;queue();});
     $('comparator').addEventListener('change',()=>{state.comparator=$('comparator').value;queue();});
-    $('replacement-heterogeneous').addEventListener('change',()=>{state.replacementHeterogeneous=$('replacement-heterogeneous').checked;enforceBounds(true);queue();});
+    document.querySelectorAll('input[name="replacement-preset"]').forEach(input => {
+      input.addEventListener('change', () => selectReplacement(input.value));
+    });
     ['low','middle','high'].forEach((key,i)=>$('replacement-'+key).addEventListener('input',()=>{const v=+$('replacement-'+key).value/100,others=state.replacementWeights.reduce((sum,w,j)=>sum+(j===i?0:w),0);state.replacementWeights=state.replacementWeights.map((w,j)=>j===i?v:others>1-v?w*(1-v)/others:w);enforceBounds(true);queue();}));
     $('omega').addEventListener('input',()=>{state.omega=+$('omega').value;queue();});
     $('heterogeneous').addEventListener('change',()=>{const previous=effectiveOmega();state.heterogeneous=$('heterogeneous').checked;if(state.heterogeneous)state.omegaGroups=[state.omega,state.omega,state.omega];else state.omega=previous;enforceBounds(true);queue();});
